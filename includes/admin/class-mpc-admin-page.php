@@ -105,7 +105,7 @@ if ( ! class_exists( 'MPC_Admin_Page' ) ) {
 			</div>
 			<div class="mpcdp_row">
 				<div class="col-md-3" id="left-side">
-					<?php self::navigation(); ?>
+					<?php MPC_Admin_Template::navigation( self::$settings_tab ); ?>
 				</div>
 				<div class="col-md-6" id="middle-content">
 					<?php self::main_content(); ?>
@@ -116,48 +116,7 @@ if ( ! class_exists( 'MPC_Admin_Page' ) ) {
 			</div>
 			<?php
 		}
-
-		/**
-		 * Render all admin settings page menues
-		 */
-		private static function navigation() {
-			?>
-			<div class="mpcdp_settings_sidebar" data-sticky-container="" style="position: relative;">
-				<div class="mpcdp_sidebar_tabs">
-					<div class="inner-wrapper-sticky">
-						<?php self::navigation_items(); ?>
-						<?php MPC_Admin_Template::save_btn( self::$settings_tab ); ?>
-					</div>
-				</div>
-			</div>
-			<?php
-		}
-
-		/**
-		 * Display menu item
-		 */
-		private static function navigation_items() {
-			$nonce = wp_create_nonce( 'mpc_option_tab' );
-
-			foreach ( MPC_Core_Data::navigation_data() as $slug => $nav ) {
-				$page_slug = 'all-tables' === $slug ? 'mpc-shortcodes' : ( 'new-table' === $slug ? 'mpc-shortcode' : 'mpc-settings' );
-
-				$page_url = admin_url( "admin.php?page={$page_slug}" );
-				$page_url = in_array( $slug, array( 'all-tables', 'new-table' ), true ) ? $page_url : "{$page_url}&tab={$slug}&nonce={$nonce}";
-
-				MPC_Admin_Template::navigation_item(
-					array_merge(
-						$nav,
-						array(
-							'slug'  => $slug,
-							'class' => $slug === self::$settings_tab ? 'active' : '',
-							'url'   => $page_url,
-						)
-					)
-				);
-			}
-		}
-
+		
 		/**
 		 * Display settings page main content
 		 */

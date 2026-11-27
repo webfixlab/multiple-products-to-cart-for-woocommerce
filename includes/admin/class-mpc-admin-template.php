@@ -34,6 +34,48 @@ if ( ! class_exists( 'MPC_Admin_Template' ) ) {
 		}
 
 		/**
+		 * Display admin settings page navigation
+		 *
+		 * @param string $tab Current tab.
+		 * @return void
+		 */
+		public static function navigation( $tab ){
+			?>
+			<div class="mpc-nav">
+				<?php self::navigation_items( $tab ); ?>
+				<?php self::save_btn( $tab ); ?>
+			</div>
+			<?php
+		}
+
+		/**
+		 * Display menu item
+		 *
+		 * @param string $tab Current tab.
+		 */
+		private static function navigation_items( $tab ) {
+			$nonce = wp_create_nonce( 'mpc_option_tab' );
+
+			foreach ( MPC_Core_Data::navigation_data() as $slug => $nav ) {
+				$page_slug = 'all-tables' === $slug ? 'mpc-shortcodes' : ( 'new-table' === $slug ? 'mpc-shortcode' : 'mpc-settings' );
+
+				$page_url = admin_url( "admin.php?page={$page_slug}" );
+				$page_url = in_array( $slug, array( 'all-tables', 'new-table' ), true ) ? $page_url : "{$page_url}&tab={$slug}&nonce={$nonce}";
+
+				MPC_Admin_Template::navigation_item(
+					array_merge(
+						$nav,
+						array(
+							'slug'  => $slug,
+							'class' => $slug === $tab ? 'active' : '',
+							'url'   => $page_url,
+						)
+					)
+				);
+			}
+		}
+
+		/**
 		 * Display nav item
 		 *
 		 * @param array $data Navigation item data.
@@ -41,7 +83,7 @@ if ( ! class_exists( 'MPC_Admin_Template' ) ) {
 		public static function navigation_item( $data ) {
 			?>
 			<a href="<?php echo esc_url( $data['url'] ); ?>">
-				<div class="mpcdp_settings_tab_control <?php echo esc_attr( $data['class'] ); ?>" data-tab="<?php echo esc_attr( $data['slug'] ); ?>">
+				<div class="<?php echo esc_attr( $data['class'] ); ?>" data-tab="<?php echo esc_attr( $data['slug'] ); ?>">
 					<span class="dashicons <?php echo esc_attr( $data['icon'] ); ?>"></span>
 					<span class="label">
 						<?php echo esc_html( $data['tab'] ); ?>

@@ -48,15 +48,13 @@ if ( ! class_exists( 'MPC_Admin_New_Shortcode' ) ) {
 		 * Initialize shortcode form
 		 *
 		 * @param string $pro_state Pro state.
-		 * @param string $notice    Current notice.
+		 * @param array  $notice    Current notices.
 		 */
 		public static function init_new_table( $pro_state, $notice ) {
 			self::$pro_state = $pro_state;
 			self::$notice    = $notice;
 
 			self::setup_table();
-			error_log( 'setting up table ' . self::$cpt_id );
-			error_log( print_r( $_GET, true ) );
 
 			$title = empty( self::$cpt_id ) ? MPC_Core_Data::get_new_table()[0]['section'] : __( 'Edit Product Table', 'multiple-products-to-cart-for-woocommerce' );
 			?>
@@ -76,14 +74,11 @@ if ( ! class_exists( 'MPC_Admin_New_Shortcode' ) ) {
 		private static function display_shotcode_section() {
 			$table_id = isset( self::$notice['table_id'] ) && ! empty( self::$notice['table_id'] ) ? self::$notice['table_id'] : self::$cpt_id;
 			if ( empty( $table_id ) ) {
-				error_log( 'new shortcode, empty table id' );
 				return;
 			}
 			
 			$table_id = get_post_meta( $table_id, 'table_id', true );
 			$table    = empty( $table_id ) ? '' : " table=\"{$table_id}\"";
-
-			error_log( 'table id ' . $table . ', cpt id ' . self::$cpt_id . ', final table id ' . $table_id );
 			
 			$delete = admin_url( 'admin.php?page=mpc-shortcodes' );
 			$nonce  = wp_create_nonce( 'mpc_option_tab' );
@@ -121,7 +116,6 @@ if ( ! class_exists( 'MPC_Admin_New_Shortcode' ) ) {
 		private static function setup_table() {
 			self::$cpt_id = isset( $_GET['mpctable'] ) && isset( $_GET['nonce'] ) && wp_verify_nonce( sanitize_key( wp_unslash( $_GET['nonce'] ) ), 'mpc_option_tab' ) ? sanitize_key( wp_unslash( $_GET['mpctable'] ) ) : '';
 
-			error_log( '[setup] cpt id ' . self::$cpt_id );
 			if ( empty( self::$cpt_id ) ) {
 				return;
 			}

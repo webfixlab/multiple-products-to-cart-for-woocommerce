@@ -100,11 +100,12 @@
 	font-size:7em;
 	color:white
 }
-.mpcdp_settings_sidebar{
+.mpc-nav{
 	background:#f8f8f8;
-	height:100%
+	height:100%;
+	position: relative;
 }
-.mpcdp_settings_sidebar .mpcdp_settings_tab_control{
+.mpc-nav a > div{
 	border-left-width:3px;
 	border-left-style:solid;
 	border-left-color:#f8f8f8;
@@ -118,10 +119,10 @@
 	cursor:pointer;
 	transition:all .2s ease-in-out
 }
-.mpcdp_settings_sidebar .mpcdp_settings_tab_control:not(.active){
+.mpc-nav a > div:not(.active){
 	border-bottom:1px solid #ecedee
 }
-.mpcdp_settings_sidebar .mpcdp_settings_tab_control.active{
+.mpc-nav a > div.active{
 	border-left-color:#2271b1;
 	border-bottom:1px solid #ecedee;
 	background:white;
@@ -131,32 +132,46 @@
 	transition:border .4s ease-in-out;
 	padding:18px 20px
 }
-.mpcdp_settings_tab_control:hover .tab_icon{
+a > div:hover .tab_icon{
 	-webkit-transform:scale(1.4);
 	transform:scale(1.4);
 	-webkit-transition:all .2s ease-in-out;
 	-o-transition:all .2s ease-in-out;
 	transition:all .2s ease-in-out
 }
-.mpcdp_settings_sidebar .mpcdp_settings_tab_control:hover{
+.mpc-nav a > div:hover{
 	padding:18px 20px;
 	-webkit-transition:all .2s ease-in-out;
 	-o-transition:all .2s ease-in-out;
 	transition:all .2s ease-in-out
 }
-.mpcdp_settings_sidebar .mpcdp_settings_tab_control.active .tab_icon{
+.mpc-nav a > div.active .tab_icon{
 	-webkit-transform:scale(1.4);
 	transform:scale(1.4)
 }
-.mpcdp_settings_tab_control .tab_icon{
+.mpc-nav a{
+	text-decoration: none;
+	color: #d1cbce;
+}
+.mpc-nav a > div span.dashicons {
+	padding-right: 10px;
+}
+.mpc-nav a > div.active span.dashicons {
+	color: #2271b1;
+}
+a > div .tab_icon{
 	margin:0 10px;
 	font-size:1em;
 	-webkit-transition:all .2s ease-in-out;
 	-o-transition:all .2s ease-in-out;
 	transition:all .2s ease-in-out
 }
-.mpcdp_settings_tab_control.active .tab_icon{
+a > div.active .tab_icon{
 	color:#2271b1
+}
+.mpc-nav.mpc-sticky{
+	position: fixed;
+	top: 32px;
 }
 .mpcdp_settings_submit .submit{
 	margin:20px;
@@ -431,6 +446,7 @@
 }
 #left-side {
 	width: 15%;
+	flex-shrink: 0;
 }
 #middle-content {
 	width: 65%;
@@ -547,17 +563,7 @@ a.mpcasc-reset span.button-secondary {
 .switch-field label:last-of-type {
 	border-radius: 0 5px 5px 0;
 }
-.mpcdp_settings_sidebar a{
-	text-decoration: none;
-	color: #d1cbce;
-}
-.mpcdp_settings_sidebar .mpcdp_settings_tab_control span.dashicons {
-	padding-right: 10px;
-}
-.mpcdp_settings_sidebar .mpcdp_settings_tab_control.active span.dashicons {
-	color: #2271b1;
-}
-.mpcdp_sidebar_tabs.is-affixed {
+.mpcdp_sidebar_tabs {
 	position: relative;
 }
 .mpcdp_sidebar_tabs.is-affixed .inner-wrapper-sticky {
@@ -942,7 +948,7 @@ a .mpcasc-reset .button-secondary{
 	.mpcdp_settings_section .mpcdp_settings_toggle .mpcdp_settings_option:first-child, .mpcdp_settings_section .mpcdp_settings_toggle .mpcdp_settings_option:first-child{
 		padding-bottom: 20px;
 	}
-	.mpcdp_settings_sidebar .mpcdp_settings_tab_control, .mpcdp_settings_sidebar .mpcdp_settings_tab_control.active{
+	.mpc-nav a > div, .mpc-nav a > div.active{
 		padding: 14px 5px;
 		font-size: 13px;
 	}
@@ -985,7 +991,7 @@ a .mpcasc-reset .button-secondary{
 	#left-side {
 		width: 15%;
 	}
-	.mpcdp_settings_sidebar .mpcdp_settings_tab_control, .mpcdp_settings_sidebar .mpcdp_settings_tab_control.active{
+	.mpc-nav a > div, .mpc-nav a > div.active{
 		padding: 15px;
 	}
 	#mpcdp_settings .mpcdp_settings_option_field_theme_customizer{
@@ -1002,7 +1008,7 @@ a .mpcasc-reset .button-secondary{
 	#column-sorting .first_customizer_field, #import .first_customizer_field, #export .first_customizer_field{
 		margin-top: -18px !important
 	}
-	.mpcdp_settings_sidebar .mpcdp_settings_tab_control span.label{
+	.mpc-nav a > div span.label{
 		display:none
 	}
 	.mpcdp_row .col-md-3{

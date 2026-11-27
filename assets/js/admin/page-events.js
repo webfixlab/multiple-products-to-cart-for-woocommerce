@@ -9,6 +9,9 @@
 ( function ( $, window, document ) {
 	class MPCAdminTable{
 		constructor(){
+            this.navTop = $( '.mpc-nav' ).offset().top;
+            $( '.mpc-nav' ).css( 'width', $( '.mpc-nav' ).offsetWidth );
+
 			$( document ).ready( () => this.initEventTriggers() );
 		}
 		initEventTriggers(){
@@ -18,7 +21,7 @@
             $( 'span.mpcpop-close' ).on( 'click', e => this.hideProPopup( e ) );
             $( document ).on( 'keyup', e => this.hideProPopup( e ) );
 
-            $( window ).on( 'scroll resize', () => this.screenChangeEventHandler() );
+            $( window ).on( 'scroll resize', () => this.stickyNav() );
         }
         showProPopup( e ){
             e.preventDefault();
@@ -31,13 +34,15 @@
             }
             $( '#mpcpop' ).hide();
         }
-        screenChangeEventHandler(){
-            const sidebar   = $( '.mpcdp_settings_sidebar' )[0];
-            const stickyTab = $( '.mpcdp_sidebar_tabs.is-affixed .inner-wrapper-sticky' );
-            if( ! sidebar || ! stickyTab || 0 === sidebar.length || 0 === stickyTab.length ){
-                return;
-            }
-            stickyTab.css( 'width', `${sidebar.clientWidth}px` );
+        stickyNav(){
+            $( '.mpc-nav' ).toggleClass( 'mpc-sticky', $( window ).scrollTop() > this.navTop );
+
+            // const sidebar   = $( '.mpcdp_settings_sidebar' )[0];
+            // const stickyTab = $( '.mpcdp_sidebar_tabs.is-affixed .inner-wrapper-sticky' );
+            // if( ! sidebar || ! stickyTab || 0 === sidebar.length || 0 === stickyTab.length ){
+            //     return;
+            // }
+            // stickyTab.css( 'width', `${sidebar.clientWidth}px` );
         }
 	}
 	new MPCAdminTable();
