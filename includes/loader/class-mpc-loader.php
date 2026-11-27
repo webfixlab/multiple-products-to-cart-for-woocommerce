@@ -45,6 +45,9 @@ if ( ! class_exists( 'MPC_Loader' ) ) {
 		 */
 		public static function includes() {
 			include MPC_PATH . 'includes/loader/class-mpc-admin-ajax.php';
+			
+			// modules.
+			include MPC_PATH . 'includes/admin/modules/class-mpc-modules-column-sort.php';
 
 			// admin files.
 			include MPC_PATH . 'includes/admin/class-mpc-admin-save-settings.php';

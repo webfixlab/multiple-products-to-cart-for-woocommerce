@@ -236,10 +236,11 @@
 }
 .mpcdp_option_description{
 	font-size: 1em;
-	padding: 5px 30px 0 0;
+	padding: 0;
 	color: #b3b0b0;
 	transition:all .3s ease-in-out;
 	cursor: default;
+	margin-top: 5px;
 }
 .mpcdp_option_description:hover{
 	color: #000;
@@ -325,7 +326,6 @@
 #mpcdp_settings .mpcdp_input_wrapper{
 	display:-webkit-box;
 	display:-webkit-flex;
-	display:-ms-flexbox;
 	display:flex;
 	-webkit-box-align:stretch;
 	-webkit-align-items:stretch;
@@ -371,7 +371,6 @@
 	color: #fff;
 	display:-webkit-box;
 	display:-webkit-flex;
-	display:-ms-flexbox;
 	display:flex;
 	-webkit-box-align:center;
 	-webkit-align-items:center;
@@ -405,7 +404,6 @@
 .mpcdp_row{
 	display:-webkit-box;
 	display:-webkit-flex;
-	display:-ms-flexbox;
 	display:flex;
 	-webkit-flex-wrap:nowrap;
 	-ms-flex-wrap:nowrap;
@@ -473,13 +471,13 @@ a.mpcasc-reset span.button-secondary {
 .mpc-switch > .mpc-switch-state.active.switched-off{
 	text-align: right;
 	padding-right: 12px;
-	background: #cbcdcf;
+	background: #afc0cf;
 	color: #ffffff;
 }
 .mpc-switch > .mpc-switch-state.active.switched-on{
 	text-align: left;
 	padding-left: 12px;
-	background-color: #45494c;
+	background-color: #00467b;
 	color: #fff;
 }
 .mpc-switch > .mpc-switch-state > .mpc-switch-tip{
@@ -577,45 +575,81 @@ a.mpcasc-reset span.button-secondary {
 	line-height: 18px;
 	resize: none;
 }
-.mpc-sortable ul li{
-	border: 1px solid #f8f8f8;
-	-webkit-box-shadow: 0 5px 10px rgba(0,0,0,0.05);
-	box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+/* column sortable */
+/* input group */
+#mpcdp_settings .mpc-input-group {
+	display: flex;
+	justify-content: stretch;
+}
+#mpcdp_settings .mpc-input-group > * {
+	width: 100%;
+	border: 0;
+}
+#mpcdp_settings .mpc-input-group > input[type="number"], #mpcdp_settings .mpc-input-group > button{
+	border-radius: 0;
+	border-right: 2px solid #f8f8f8;
+}
+#mpcdp_settings .mpc-input-group > :last-child {
+	border-right: none;
+}
+#mpcdp_settings .mpc-input-group input[type="number"]:first-child, #mpcdp_settings .mpc-input-group button:first-child{
+	border-top-left-radius: 5px;
+	border-bottom-left-radius: 5px;
+}
+#mpcdp_settings .mpc-input-group input[type="number"]:last-child, #mpcdp_settings .mpc-input-group button:last-child{
+	border-top-right-radius: 5px;
+	border-bottom-right-radius: 5px;
+}
+#mpcdp_settings input[type="number"]:focus{
+	box-shadow: none;
+	border: 1px solid #99cdfb;
+}
+#mpcdp_settings .mpc-input-group button:hover{
+	background-color: #99cdfb;
+}
+#mpcdp_settings .mpc-input-group button.mpc-delete-grids:hover{
+	background-color: #f99797;
+}
+/* input group end */
+
+/* mpc sortable start */
+.mpc-sortable {
+	padding: 10px;
+	background: #eee;
+	border-radius: 10px;
+	border: 2px dashed #b8b8b8;
+	min-height: 300px;
+}
+.mpc-sortable.mpc-sortable-active{
+	margin-right: 10px;
+	background-color: #e1f1ff;
+	border-color: #71bdff;
+}
+.mpc-sortable li{
+	border: 1px solid #c5c5c5;
 	background-color: #fff;
 	color: #32373c;
-	padding: 15px 30px;
+	padding: 10px 20px;
 	border-radius: 5px;
 	line-height: 23px;
-	width: 70%;
 	cursor: move;
 	margin-bottom: 10px;
 }
-.mpc-sortable ul li.mpc-stone-col {
+.mpc-sortable li:last-child{
+	margin-bottom: 0;
+}
+.mpc-sortable li.mpc-stone-col {
 	cursor: ns-resize;
+	background: #e1e1e1;
 }
-.mpc-sortable ul li::before {
-	content: "\f545";
-	font-family: Dashicons;
-	text-align: center;
-	line-height: 1;
-	color: #999;
-	display: inline;
-	width: 17px;
-	margin: 4px 0px 0 5px;
-	float: right;
-	font-size: 15px;
-}
-li.mpc-stone-col:before {
-	content: "\f156" !important;
-}
-.mpc-sortable ul li:active {
+.mpc-sortable li:active {
 	cursor: -webkit-grabbing;
 	cursor: grabbing;
 }
-.mpc-sortable ul li:hover {
+.mpc-sortable li:hover {
 	border: 1px solid #2271b1;
 }
-.mpc-sortable ul li span{
+.mpc-sortable li span{
     font-size: 10px;
     background: #0f834d;
     padding: 3px 10px;
@@ -623,6 +657,19 @@ li.mpc-stone-col:before {
     margin-right: 10px;
     color: #fff;
 }
+/* grid section */
+.mpc-columns-grid {
+    display: flex;
+    gap: 15px;
+}
+.mpc-columns-grid .mpc-sortable{
+    flex: 1;
+    background-color: #e1f1ff;
+    border-color: #4baaff;
+    min-height: 155px;
+}
+/* mpc sortable end */
+
 #mpcdp_settings .mpcdp_settings_toggle .mpcdp_settings_option .mpc-colorp button.button {
 	padding: 0px;
 	padding-left: 60px;
@@ -860,6 +907,18 @@ a .mpcasc-reset .button-secondary{
 	padding: 20px;
 	border-radius: 5px;
 }
+.mpc-info, .mpc-warn {
+	margin-top: 15px;
+	padding: 10px;
+}
+.mpc-info{
+	background: #dce6fd;
+	border-left: 5px solid #6693ff;
+}
+.mpc-warn {
+	background: #ffcece;
+	border-left: 5px solid #bc5252;
+}
 @media screen and (max-width: 1600px){
 	.switch-field label{
 		width: 82px;
@@ -875,7 +934,7 @@ a .mpcasc-reset .button-secondary{
 		padding-left: 50px;
 	}
 	.mpc-sortable ul li{
-		padding: 10px 25px;
+		padding: 10px 20px;
 	}
 	.mpcdp_settings_section .mpcdp_settings_toggle .mpcdp_settings_option{
 		padding: 20px;

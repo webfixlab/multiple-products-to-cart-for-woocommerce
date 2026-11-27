@@ -55,6 +55,8 @@ if ( ! class_exists( 'MPC_Admin_New_Shortcode' ) ) {
 			self::$notice    = $notice;
 
 			self::setup_table();
+			error_log( 'setting up table ' . self::$cpt_id );
+			error_log( print_r( $_GET, true ) );
 
 			$title = empty( self::$cpt_id ) ? MPC_Core_Data::get_new_table()[0]['section'] : __( 'Edit Product Table', 'multiple-products-to-cart-for-woocommerce' );
 			?>
@@ -74,12 +76,15 @@ if ( ! class_exists( 'MPC_Admin_New_Shortcode' ) ) {
 		private static function display_shotcode_section() {
 			$table_id = isset( self::$notice['table_id'] ) && ! empty( self::$notice['table_id'] ) ? self::$notice['table_id'] : self::$cpt_id;
 			if ( empty( $table_id ) ) {
+				error_log( 'new shortcode, empty table id' );
 				return;
 			}
-
+			
 			$table_id = get_post_meta( $table_id, 'table_id', true );
 			$table    = empty( $table_id ) ? '' : " table=\"{$table_id}\"";
 
+			error_log( 'table id ' . $table . ', cpt id ' . self::$cpt_id . ', final table id ' . $table_id );
+			
 			$delete = admin_url( 'admin.php?page=mpc-shortcodes' );
 			$nonce  = wp_create_nonce( 'mpc_option_tab' );
 			?>
@@ -116,6 +121,7 @@ if ( ! class_exists( 'MPC_Admin_New_Shortcode' ) ) {
 		private static function setup_table() {
 			self::$cpt_id = isset( $_GET['mpctable'] ) && isset( $_GET['nonce'] ) && wp_verify_nonce( sanitize_key( wp_unslash( $_GET['nonce'] ) ), 'mpc_option_tab' ) ? sanitize_key( wp_unslash( $_GET['mpctable'] ) ) : '';
 
+			error_log( '[setup] cpt id ' . self::$cpt_id );
 			if ( empty( self::$cpt_id ) ) {
 				return;
 			}
@@ -225,13 +231,14 @@ if ( ! class_exists( 'MPC_Admin_New_Shortcode' ) ) {
 		 * Sorted table column special description
 		 */
 		private static function field_desc_sorted_columns() {
-			echo esc_html__( 'Utilize the convenient drag-and-drop feature below to rearrange the order of the product table columns. You also have the ability to activate or deactivate any columns as needed.', 'multiple-products-to-cart-for-woocommerce' );
-			printf(
-				// translators: %1$s: move icon html, %2$s: sort icon html.
-				esc_html__( 'Also note, %1$s can move up, down, left, right, but %2$s only moves up-down.', 'multiple-products-to-cart-for-woocommerce' ),
-				'<span class="dashicons dashicons-move"></span>',
-				'<span class="dashicons dashicons-sort"></span>',
-			);
+			echo esc_html__( 'Update table columns with easy drag and drop option. Drop columns on the Active Columns list to show those on the table. To disable any column, put it on the Inactive Columns list. Remember: Variation column can not be removed.', 'multiple-products-to-cart-for-woocommerce' );
+			?>
+			<div class="mpc-info">
+				<?php
+				echo esc_html__( 'Please note: PRO columns are only available with our Premium plugin.', 'multiple-products-to-cart-for-woocommerce' );
+				?>
+			</div>
+			<?php
 		}
 
 		/**
@@ -241,7 +248,7 @@ if ( ! class_exists( 'MPC_Admin_New_Shortcode' ) ) {
 		 */
 		private static function navigate_field( $field ) {
 			if ( 'sortable' === $field['type'] ) {
-				self::render_field_sortable( $field );
+				MPC_Modules_Column_Sort::render( self::$cpt_id, self::$atts, self::$pro_state );
 			} elseif ( 'selectbox' === $field['type'] ) {
 				self::render_field_selectbox( $field );
 			} elseif ( 'checkbox' === $field['type'] ) {
@@ -249,81 +256,6 @@ if ( ! class_exists( 'MPC_Admin_New_Shortcode' ) ) {
 			} else {
 				self::render_field_text( $field );
 			}
-		}
-
-		/**
-		 * Display sortable field of table columns
-		 *
-		 * @param array $field Field data.
-		 */
-		private static function render_field_sortable( $field ) {
-			$key   = $field['key'];
-			$value = ! isset( self::$atts[ $key ] ) || empty( self::$atts[ $key ] ) ? get_option( 'wmc_sorted_columns' ) : self::$atts[ $key ];
-
-			$column_labels  = MPC_Core_Data::get_columns();
-			$active_columns = ! empty( $value ) && ! is_array( $value ) ? explode( ',', str_replace( array( ' ', 'wmc_ct_' ), '', $value ) ) : array( 'image', 'product', 'price', 'variation', 'quantity', 'buy' );
-
-			// remove pro columns on free version.
-			$active_columns = empty( self::$pro_state ) ? array_diff( $active_columns, array( 'category', 'stock', 'tag', 'sku', 'rating' ) ) : $active_columns;
-			?>
-			<div class="mpcdp_row row-column-sorting">
-				<input
-					type="hidden"
-					class="mpc-sorted-cols"
-					name="<?php echo esc_attr( $key ); ?>"
-					value="<?php echo esc_html( $value ); ?>">
-				<div class="mpcdp_settings_option_description col-md-6">
-					<div class="mpcdp_option_label"><?php echo esc_html__( 'Active Columns', 'multiple-products-to-cart-for-woocommerce' ); ?></div>
-					<div class="mpc-sortable mpca-sorted-options">
-						<ul id="active-mpc-columns" class="connectedSortable ui-sortable">
-							<?php self::display_columns( $active_columns, $column_labels ); ?>
-						</ul>
-					</div>
-				</div>
-				<div class="mpcdp_settings_option_description col-md-6">
-					<div class="mpcdp_option_label"><?php echo esc_html__( 'Inactive Columns', 'multiple-products-to-cart-for-woocommerce' ); ?></div>
-					<div class="mpc-sortable mpca-sorted-options">
-						<ul id="inactive-mpc-columns" class="connectedSortable ui-sortable">
-							<?php self::display_columns( array_diff( array_keys( $column_labels ), $active_columns ), $column_labels ); ?>
-						</ul>
-					</div>
-				</div>
-			</div>
-			<?php
-		}
-
-		/**
-		 * Display table sortable columns
-		 *
-		 * @param array $columns        All selected columns.
-		 * @param array $column_labels  All column names.
-		 */
-		private static function display_columns( $columns, $column_labels ) {
-			foreach ( $columns as $column ) {
-				self::display_column( $column_labels, $column );
-			}
-		}
-
-		/**
-		 * Display table sortable column
-		 *
-		 * @param array  $column_labels All column names.
-		 * @param string $column        Current column slug.
-		 */
-		private static function display_column( $column_labels, $column ) {
-			$label  = get_option( 'wmc_ct_' . esc_attr( $column ), $column_labels[ $column ] );
-			$no_pro = empty( self::$pro_state ) && in_array( $column, array( 'category', 'stock', 'tag', 'sku', 'rating' ), true );
-			?>
-			<li
-				class="ui-sortable-handle <?php echo 'variation' === $column || $no_pro ? 'mpc-stone-col' : 'ui-state-default'; ?>"
-				data-meta_key="wmc_ct_<?php echo esc_attr( $column ); ?>">
-				<?php if ( $no_pro ) : ?>
-					<span><?php echo esc_html__( 'PRO', 'multiple-products-to-cart-for-woocommerce' ); ?></span>
-				<?php endif; ?>
-				<?php echo esc_html( $label ); ?>
-			</li>
-
-			<?php
 		}
 
 		/**

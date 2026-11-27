@@ -123,6 +123,8 @@ if ( ! class_exists( 'MPC_Admin_Save_Settings' ) ) {
 			$shortcode = self::get_shortcode_string( $form_data );
 			// update_post_meta( $table_id, 'table_id', $table_id );
 			update_post_meta( $table_id, 'shortcode', "[woo-multi-cart {$shortcode}]" );
+
+			do_action( 'mpc_admin_table_created', $table_id );
 		}
 
 		/**
@@ -149,6 +151,8 @@ if ( ! class_exists( 'MPC_Admin_Save_Settings' ) ) {
 				'status' => 'deleted',
 				'msg'    => __( 'Shortcode deleted.', 'multiple-products-to-cart-for-woocommerce' ),
 			);
+
+			do_action( 'mpc_admin_table_deleted', $table_id );
 
 			return $table_id;
 		}
