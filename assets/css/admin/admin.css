@@ -975,16 +975,14 @@ a .mpcasc-reset .button-secondary{
 		left: 36px;
 	}
 }
-@media all and ( max-width: 782px ){
-	.mpcdp_row{
-		-webkit-box-orient:vertical;
-		-webkit-box-direction:normal;
-		-webkit-flex-direction:column;
-		-ms-flex-direction:column;
-		flex-direction:column
-	}
-}
 @media screen and (max-width: 767px){
+	.mpcdp_row{
+		width: 100%;
+		flex-wrap: wrap;
+	}
+	#mpcdp_settings #middle-content{
+		width: 85%;
+	}
 	.mpc-opt-sc-btn .mpc-sc-label{
 		display: none;
 	}
@@ -1040,7 +1038,7 @@ a .mpcasc-reset .button-secondary{
 		margin: 5px;
 	}
 	.mpcdp_row .col-md-9 {
-		width: calc(100% - 70px);
+		width: 100%;
 	}
 	.mpcdp_sidebar_tabs.is-affixed .inner-wrapper-sticky {
 		position: fixed;
@@ -1113,5 +1111,9 @@ a .mpcasc-reset .button-secondary{
 	}
 	#mpcdp_settings .mpcdp_settings_option_field_theme_customizer:last-child{
 		margin-bottom: -18px;
+	}
+	.mpc-columns-grid{
+		flex-direction: column;
+		gap: 0;
 	}
 }
