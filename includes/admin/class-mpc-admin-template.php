@@ -62,9 +62,14 @@ if ( ! class_exists( 'MPC_Admin_Template' ) ) {
 
 				$url = admin_url( "admin.php?page={$slug__}" );
 				$url = 'all-tables' === $slug || 'new-table' === $slug ? $url : "{$url}&tab={$slug}&nonce={$nonce}";
+
+				$class = isset( $nav[ 'class' ] ) ? array( $nav[ 'class' ] ) : array();
+				if( $slug === $tab ){
+					array_push( $class, ( 'active' ) );
+				}
 				?>
 				<a
-					class="<?php echo esc_attr( $nav['class'] . ( $slug === $tab ? ' active' : '' ) ); ?>"
+					class="<?php echo ! empty( $class ) ? esc_attr( implode( ' ', $class ) ) : ''; ?>"
 					href="<?php echo esc_url( $url ); ?>">
 					<span class="dashicons <?php echo esc_attr( $nav['icon'] ); ?>"></span>
 					<?php echo esc_html( $nav[ 'tab' ] ); ?>
