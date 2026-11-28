@@ -48,9 +48,7 @@ if ( ! class_exists( 'MPC_Admin_Migration_Template' ) ) {
 				<?php self::page_title(); ?>
 				<div class="mpcdp_settings_toggle mpcdp_container">
 					<div class="mpcdp_settings_option visible">
-						<div class="mpcdp_settings_option_field_theme_customizer">
-							<?php self::page_desc(); ?>
-						</div>
+						<?php self::page_desc(); ?>
 					</div>
 				</div>
 				<div class="mpcdp_settings_toggle mpcdp_container">
@@ -81,7 +79,7 @@ if ( ! class_exists( 'MPC_Admin_Migration_Template' ) ) {
 		 */
 		private static function page_desc() {
 			?>
-			<span class="theme_customizer_icon dashicons dashicons-<?php echo 'export' === self::$settings_tab ? 'download' : 'upload'; ?>"></span>
+			<span class="dashicons dashicons-<?php echo 'export' === self::$settings_tab ? 'download' : 'upload'; ?>"></span>
 			<div class="mpcdp_settings_option_description">
 				<?php self::pro_ribbon(); ?>
 				<div class="mpcdp_option_label">

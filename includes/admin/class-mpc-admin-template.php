@@ -113,13 +113,10 @@ if ( ! class_exists( 'MPC_Admin_Template' ) ) {
 				return;
 			}
 			?>
-			<div class="mpc-notice mpcdp_settings_toggle mpcdp_container">
-				<div class="mpcdp_settings_option_field_theme_customizer first_customizer_field">
-					<span class="theme_customizer_icon dashicons dashicons-saved"></span>
-					<div class="mpcdp_settings_option_description">
-						<div class="mpcdp_option_label"><?php echo esc_html( $notice['msg'] ); ?></div>
-					</div>
-				</div>
+			<div class="mpc-notice">
+				<span class="dashicons dashicons-saved"></span>
+				<span class="mpc-notice-text"><?php echo esc_html( $notice['msg'] ); ?></span>
+				</div> -->
 			</div>
 			<?php
 		}
@@ -240,9 +237,7 @@ if ( ! class_exists( 'MPC_Admin_Template' ) ) {
 				<div class="mpcdp_settings_section_title"><?php echo esc_html__( 'Column Sorting', 'multiple-products-to-cart-for-woocommerce' ); ?></div>
 				<div class="mpc-banner mpcdp_settings_toggle mpcdp_container" data-toggle-id="footer_theme_customizer">
 					<div class="mpcdp_settings_option visible" data-field-id="footer_theme_customizer">
-						<div class="mpcdp_settings_option_field_theme_customizer first_customizer_field">
-							<?php self::column_sorting_desc( $pro_state ); ?>
-						</div>
+						<?php self::column_sorting_desc( $pro_state ); ?>
 					</div>
 				</div>
 				<div class="mpcdp_settings_toggle mpcdp_container" id="column-sorting">
@@ -276,7 +271,7 @@ if ( ! class_exists( 'MPC_Admin_Template' ) ) {
 		 */
 		private static function column_sorting_desc( $pro_state ) {
 			?>
-			<span class="theme_customizer_icon dashicons dashicons-list-view"></span>
+			<span class="dashicons dashicons-list-view"></span>
 			<div class="mpcdp_settings_option_description">
 				<?php self::pro_ribbon( $pro_state ); ?>
 				<div class="mpcdp_option_label"><?php echo esc_html__( 'Manage Product Table Columns', 'multiple-products-to-cart-for-woocommerce' ); ?></div>

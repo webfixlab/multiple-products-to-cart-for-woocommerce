@@ -341,41 +341,13 @@ button.mpc-submit.mpc-file-btn{
 #mpcdp_settings .mpcdp_settings_toggle .mpcdp_settings_option a.button{
 	display:inline-block
 }
-#mpcdp_settings .mpcdp_settings_option_field_theme_customizer{
-	padding: 20px;
-	background-color: #f8f8f8;
-	color: #fff;
-	display:-webkit-box;
-	display:-webkit-flex;
-	display:flex;
-	-webkit-box-align:center;
-	-webkit-align-items:center;
-	-ms-flex-align:center;
-	align-items:center
-}
-#mpcdp_settings .mpcdp_settings_option_field_theme_customizer:last-child:after{
-	content:unset
-}
-#mpcdp_settings .mpcdp_settings_option_field_theme_customizer .mpcdp_settings_option_description{
-	margin:0 10px;
-	-webkit-box-flex:1;
-	-webkit-flex:1;
-	-ms-flex:1;
-	flex:1
-}
-#mpcdp_settings .mpcdp_settings_option_field_theme_customizer .theme_customizer_icon{
-	font-size:22px;
-	margin-right:10px;
-	line-height: 1;
-	color: #182f36;
-}
-#mpcdp_settings .mpc-notice .mpcdp_settings_option_field_theme_customizer {
-	margin-top: 25px;
-	border: 1px solid #bebebe;
-	border-left: .6180469716em solid #00a32a;
-}
-#mpcdp_settings .mpcdp_settings_option_field_theme_customizer.mpc-export-notice, #mpcdp_settings .mpcdp_settings_option_field_theme_customizer.mpc-import-notice {
-	background-color: #bad1e3;
+/* notice seciton */
+.mpc-notice{
+	padding: 15px;
+	border-left: 5px solid #00a45e;
+	font-size: 16px;
+	margin: 15px 0;
+	background: #b5e7b1;
 }
 .mpcdp_row{
 	display:-webkit-box;
@@ -958,20 +930,6 @@ a .mpcasc-reset .button-secondary{
 	button.mpc-submit.mpc-file-btn span.label{
 		display: block;
 	}
-	#mpcdp_settings .mpcdp_settings_option_field_theme_customizer{
-		padding: 10px;
-		margin-left: -25px;
-		margin-right: -25px;
-	}
-	#mpcdp_settings .mpcdp_settings_option_field_theme_customizer .mpcdp_settings_option_description{
-		margin:10px
-	}
-	.first_customizer_field{
-		margin-top: -8px !important
-	}
-	#column-sorting .first_customizer_field, #import .first_customizer_field, #export .first_customizer_field{
-		margin-top: -18px !important
-	}
 	.mpc-nav a > div span.label{
 		display:none
 	}
@@ -1058,9 +1016,6 @@ a .mpcasc-reset .button-secondary{
 	}
 	#mpcdp_settings .field-container, #mpcdp_settings input[type=text]:not(.inner-field), #mpcdp_settings input[type=number]{
 		padding: 3px 20px;
-	}
-	#mpcdp_settings .mpcdp_settings_option_field_theme_customizer:last-child{
-		margin-bottom: -18px;
 	}
 	.mpc-columns-grid{
 		flex-direction: column;
