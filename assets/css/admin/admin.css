@@ -111,21 +111,24 @@
 	align-items: center;
 	text-decoration: none;
 	padding: 18px 15px;
-	font-size: 1.2em;
-	font-weight: 700;
 	color: #2b3d49;
 	cursor: pointer;
+	border-bottom: 1px solid #8f8f8f;
+}
+.mpc-nav a, button.mpc-submit span.label{
+	font-size: 16px;
 }
 .mpc-nav a:hover{
-	background-color: #8292db;
-	color: #fff;
+	background-color: #39d39b;
+	color: #000000;
 	transition: all .2s ease-in-out;
 }
-.mpc-nav a span.dashicons {
+.mpc-nav a span.dashicons, button.mpc-submit svg, button.mpc-submit span.dashicons {
 	padding: 0 5px;
 }
 .mpc-nav a.active{
 	background: #179a69;
+	font-weight: 700;
 }
 .mpc-nav a.active, .mpc-nav a.active span.dashicons {
 	color: #fff;
@@ -134,34 +137,30 @@
 	position: fixed;
 	top: 32px;
 }
-/* navigation end */
-.mpcdp_settings_submit .submit{
-	margin:20px;
-	padding:0
-}
-.mpcdp_settings_submit button.mpcdp_submit_button, .mpcdp_settings_submit .submit input#submit{
-	cursor:pointer;
-	color:white;
-	text-align:center;
-	border-radius:100px;
-	font-weight:600;
-	border:unset;
-	text-shadow:unset;
-	-webkit-box-shadow:unset;
-	box-shadow:unset;
-	padding: 20px;
-	background: #858585;
-}
-#left-side .mpcdp_settings_submit button.mpcdp_submit_button, #left-side .mpcdp_settings_submit .submit input#submit{
+button.mpc-submit {
+	display: flex;
+	align-content: center;
 	width: 100%;
+	padding: 10px 15px;
+	margin-top: 10px;
+	cursor: pointer;
+	border: none;
+	border-radius: 5px;
+	background-color: #9eadf2;
+	color: #101010;
 }
-.mpcdp_settings_submit button.mpcdp_submit_button:hover, .mpcdp_settings_submit .submit input:hover{
-	-webkit-box-shadow:0 5px 15px -5px #b4bcc1;
-	box-shadow:0 5px 15px -5px #b4bcc1
+button.mpc-submit span.label {
+	line-height: 24px;
 }
-.mpcdp_settings_submit button.mpcdp_submit_button:focus{
-	outline:none !important
+button.mpc-submit:hover{
+	background-color: #3858e9;
+	color: #fff;
 }
+button.mpc-submit.mpc-file-btn{
+	width: auto;
+}
+/* navigation end */
+
 .mpcdp_settings_content{
 	padding:0 5% 5%
 }
@@ -524,13 +523,6 @@ a.mpcasc-reset span.button-secondary {
 }
 .switch-field label:last-of-type {
 	border-radius: 0 5px 5px 0;
-}
-.mpcdp_sidebar_tabs {
-	position: relative;
-}
-.mpcdp_sidebar_tabs.is-affixed .inner-wrapper-sticky {
-	position: fixed;
-	top: 32px;
 }
 .mpc-opt-sc {
 	border: 1px solid #dfdfdf;
@@ -928,9 +920,6 @@ a .mpcasc-reset .button-secondary{
 	.mpcdp_submit_button .save-text.save-text-mobile{
 		display:block
 	}
-	.mpcdp_settings_submit button.mpcdp_submit_button, .mpcdp_settings_submit .submit input#submit{
-		padding: 10px;
-	}
 }
 @media screen and (max-width: 960px){
 	.mpc-popup{
@@ -951,8 +940,20 @@ a .mpcasc-reset .button-secondary{
 	#left-side {
 		width: 15%;
 	}
-	.mpc-nav a > div, .mpc-nav a > div.active{
-		padding: 15px;
+	.mpc-nav a{
+		padding: 15px 17px;
+	}
+	.mpc-nav.mpc-sticky{
+		top: 0;
+	}
+	.mpc-nav a span.dashicons, button.mpc-submit svg{
+		padding: 0;
+	}
+	.mpc-nav a span.label, button.mpc-submit span.label{
+		display: none;
+	}
+	button.mpc-submit.mpc-file-btn span.label{
+		display: block;
 	}
 	#mpcdp_settings .mpcdp_settings_option_field_theme_customizer{
 		padding: 10px;
@@ -996,17 +997,8 @@ a .mpcasc-reset .button-secondary{
 		padding:10px 20px;
 		margin:10px 0px
 	}
-	.mpcdp_settings_submit .submit{
-		margin: 5px;
-	}
 	.mpcdp_row .col-md-9 {
 		width: 100%;
-	}
-	.mpcdp_sidebar_tabs.is-affixed .inner-wrapper-sticky {
-		position: fixed;
-		top: 0px;
-		left: 10px;
-		width: 70px;
 	}
 	#mpcdp_settings {
 		margin: 10px 0 0 0;
@@ -1017,9 +1009,6 @@ a .mpcasc-reset .button-secondary{
 	}
 	.mpcdp_settings_option_field .choices {
 		margin-bottom: 0;
-	}
-	.mpcdp_sidebar_tabs.is-affixed {
-		width: 70px;
 	}
 
 	/* Settings page mobile view update | August 03, 2024 */
@@ -1063,10 +1052,6 @@ a .mpcasc-reset .button-secondary{
 		height: auto;
 		line-height: 20px;
 		width: 92%;
-	}
-	.mpcdp_settings_submit button.mpcdp_submit_button, .mpcdp_settings_submit .submit input#submit{
-		height: 47px;
-		padding: 0;
 	}
 	#mpcdp_settings .field-container, #mpcdp_settings input[type=text]:not(.inner-field), #mpcdp_settings input[type=number]{
 		padding: 3px 20px;

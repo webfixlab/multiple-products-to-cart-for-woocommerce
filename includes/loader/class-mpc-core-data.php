@@ -48,7 +48,7 @@ if ( ! class_exists( 'MPC_Core_Data' ) ) {
 			return array(
 				'all-tables'       => array(
 					'tab'  => __( 'All Tables', 'multiple-products-to-cart-for-woocommerce' ),
-					'icon' => 'dashicons-saved',
+					'icon' => 'dashicons-editor-table',
 				),
 				'new-table'        => array(
 					'tab'  => __( 'New Table', 'multiple-products-to-cart-for-woocommerce' ),

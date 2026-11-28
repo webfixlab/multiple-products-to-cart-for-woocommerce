@@ -72,7 +72,7 @@ if ( ! class_exists( 'MPC_Admin_Template' ) ) {
 					class="<?php echo ! empty( $class ) ? esc_attr( implode( ' ', $class ) ) : ''; ?>"
 					href="<?php echo esc_url( $url ); ?>">
 					<span class="dashicons <?php echo esc_attr( $nav['icon'] ); ?>"></span>
-					<?php echo esc_html( $nav[ 'tab' ] ); ?>
+					<span class="label"><?php echo esc_html( $nav[ 'tab' ] ); ?></span>
 				</a>
 				<?php
 			}
@@ -81,26 +81,25 @@ if ( ! class_exists( 'MPC_Admin_Template' ) ) {
 		/**
 		 * Display admin settings page save button(s)
 		 *
-		 * @param string $settings_tab Settings tab.
+		 * @param string $tab Settings tab.
 		 */
-		public static function save_btn( $settings_tab ) {
-			if ( in_array( $settings_tab, array( 'all-tables', 'export', 'import' ), true ) ) {
+		public static function save_btn( $tab ) {
+			if ( in_array( $tab, array( 'all-tables', 'export', 'import' ), true ) ) {
 				return;
 			}
 
 			$table_id = isset( $_GET['mpctable'] ) && isset( $_GET['nonce'] ) && wp_verify_nonce( sanitize_key( wp_unslash( $_GET['nonce'] ) ), 'mpc_option_tab' ) ? sanitize_key( wp_unslash( $_GET['mpctable'] ) ) : '';
 
-			$btn_text = ! empty( $table_id ) ? esc_html__( 'Update Table', 'multiple-products-to-cart-for-woocommerce' ) : ( 'new-table' === $settings_tab ? esc_html__( 'Create Table', 'multiple-products-to-cart-for-woocommerce' ) : esc_html__( 'Save Changes', 'multiple-products-to-cart-for-woocommerce' ) );
+			$btn_text = ! empty( $table_id ) ? esc_html__( 'Update Table', 'multiple-products-to-cart-for-woocommerce' ) : ( 'new-table' === $tab ? esc_html__( 'Create Table', 'multiple-products-to-cart-for-woocommerce' ) : esc_html__( 'Save Changes', 'multiple-products-to-cart-for-woocommerce' ) );
 			?>
-			<div class="mpcdp_settings_submit">
-				<div class="submit">
-					<button class="mpcdp_submit_button">
-						<div class="save-text"><?php echo esc_html( $btn_text ); ?>
-						</div>
-						<div class="save-text save-text-mobile"><?php echo esc_html( explode( ' ', $btn_text )[0] ); ?></div>
-					</button>
-				</div>
-			</div>
+			<button class="mpc-submit">
+				<svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Save settings">
+					<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+					<polyline points="17 21 17 13 7 13 7 21" />
+					<polyline points="7 3 7 8 15 8" />
+				</svg>
+				<span class="label"><?php echo esc_html( $btn_text ); ?></span>
+			</button>
 			<?php
 		}
 
