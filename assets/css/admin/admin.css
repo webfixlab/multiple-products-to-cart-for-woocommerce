@@ -544,6 +544,7 @@ a.mpcasc-reset span.button-secondary {
 #mpcdp_settings .mpc-input-group > * {
 	width: 100%;
 	border: 0;
+	font-size: 16px;
 }
 #mpcdp_settings .mpc-input-group > input[type="number"], #mpcdp_settings .mpc-input-group > button{
 	border-radius: 0;
@@ -565,10 +566,11 @@ a.mpcasc-reset span.button-secondary {
 	border: 1px solid #99cdfb;
 }
 #mpcdp_settings .mpc-input-group button:hover{
-	background-color: #99cdfb;
+	background-color: #70b9fa;
 }
 #mpcdp_settings .mpc-input-group button.mpc-delete-grids:hover{
-	background-color: #f99797;
+	background-color: #ff2d2d;
+	color: #fff;
 }
 /* input group end */
 
@@ -594,6 +596,7 @@ a.mpcasc-reset span.button-secondary {
 	line-height: 23px;
 	cursor: move;
 	margin-bottom: 10px;
+	font-size: 16px;
 }
 .mpc-sortable li:last-child{
 	margin-bottom: 0;
