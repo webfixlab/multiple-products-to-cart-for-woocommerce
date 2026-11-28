@@ -100,79 +100,41 @@
 	font-size:7em;
 	color:white
 }
+/* navigation start */
 .mpc-nav{
-	background:#f8f8f8;
-	height:100%;
+	background: #f8f8f8;
+	height: 100%;
 	position: relative;
 }
-.mpc-nav a > div{
-	border-left-width:3px;
-	border-left-style:solid;
-	border-left-color:#f8f8f8;
-	padding:18px 15px;
-	color:#c7cbce;
-	background:#f8f8f8;
-	font-size:1.2em;
-	display:flex;
-	align-items:center;
-	font-weight:700;
-	cursor:pointer;
-	transition:all .2s ease-in-out
-}
-.mpc-nav a > div:not(.active){
-	border-bottom:1px solid #ecedee
-}
-.mpc-nav a > div.active{
-	border-left-color:#2271b1;
-	border-bottom:1px solid #ecedee;
-	background:white;
-	color:#2b3d49;
-	-webkit-transition:border .4s ease-in-out;
-	-o-transition:border .4s ease-in-out;
-	transition:border .4s ease-in-out;
-	padding:18px 20px
-}
-a > div:hover .tab_icon{
-	-webkit-transform:scale(1.4);
-	transform:scale(1.4);
-	-webkit-transition:all .2s ease-in-out;
-	-o-transition:all .2s ease-in-out;
-	transition:all .2s ease-in-out
-}
-.mpc-nav a > div:hover{
-	padding:18px 20px;
-	-webkit-transition:all .2s ease-in-out;
-	-o-transition:all .2s ease-in-out;
-	transition:all .2s ease-in-out
-}
-.mpc-nav a > div.active .tab_icon{
-	-webkit-transform:scale(1.4);
-	transform:scale(1.4)
-}
 .mpc-nav a{
+	display: flex;
+	align-items: center;
 	text-decoration: none;
-	color: #d1cbce;
+	padding: 18px 15px;
+	font-size: 1.2em;
+	font-weight: 700;
+	color: #2b3d49;
+	cursor: pointer;
 }
-.mpc-nav a > div span.dashicons {
-	padding-right: 10px;
+.mpc-nav a:hover{
+	background-color: #8292db;
+	color: #fff;
+	transition: all .2s ease-in-out;
 }
-.mpc-nav a > div.active span.dashicons {
-	color: #2271b1;
+.mpc-nav a span.dashicons {
+	padding: 0 5px;
 }
-a > div .tab_icon{
-	margin:0 10px;
-	font-size:1em;
-	-webkit-transition:all .2s ease-in-out;
-	-o-transition:all .2s ease-in-out;
-	transition:all .2s ease-in-out
+.mpc-nav a.active{
+	background: #179a69;
 }
-a > div.active .tab_icon{
-	color:#2271b1
+.mpc-nav a.active, .mpc-nav a.active span.dashicons {
+	color: #fff;
 }
 .mpc-nav.mpc-sticky{
 	position: fixed;
 	top: 32px;
 }
+/* navigation end */
 .mpcdp_settings_submit .submit{
 	margin:20px;
 	padding:0
@@ -446,7 +408,7 @@ a > div.active .tab_icon{
 }
 #left-side {
 	width: 15%;
-	flex-shrink: 0;
+	display: flex;
 }
 #middle-content {
 	width: 65%;

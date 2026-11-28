@@ -57,40 +57,20 @@ if ( ! class_exists( 'MPC_Admin_Template' ) ) {
 			$nonce = wp_create_nonce( 'mpc_option_tab' );
 
 			foreach ( MPC_Core_Data::navigation_data() as $slug => $nav ) {
-				$page_slug = 'all-tables' === $slug ? 'mpc-shortcodes' : ( 'new-table' === $slug ? 'mpc-shortcode' : 'mpc-settings' );
+				// add special page slug.
+				$slug__ = 'all-tables' === $slug ? 'mpc-shortcodes' : ( 'new-table' === $slug ? 'mpc-shortcode' : 'mpc-settings' );
 
-				$page_url = admin_url( "admin.php?page={$page_slug}" );
-				$page_url = in_array( $slug, array( 'all-tables', 'new-table' ), true ) ? $page_url : "{$page_url}&tab={$slug}&nonce={$nonce}";
-
-				MPC_Admin_Template::navigation_item(
-					array_merge(
-						$nav,
-						array(
-							'slug'  => $slug,
-							'class' => $slug === $tab ? 'active' : '',
-							'url'   => $page_url,
-						)
-					)
-				);
+				$url = admin_url( "admin.php?page={$slug__}" );
+				$url = 'all-tables' === $slug || 'new-table' === $slug ? $url : "{$url}&tab={$slug}&nonce={$nonce}";
+				?>
+				<a
+					class="<?php echo esc_attr( $nav['class'] . ( $slug === $tab ? ' active' : '' ) ); ?>"
+					href="<?php echo esc_url( $url ); ?>">
+					<span class="dashicons <?php echo esc_attr( $nav['icon'] ); ?>"></span>
+					<?php echo esc_html( $nav[ 'tab' ] ); ?>
+				</a>
+				<?php
 			}
-		}
-
-		/**
-		 * Display nav item
-		 *
-		 * @param array $data Navigation item data.
-		 */
-		public static function navigation_item( $data ) {
-			?>
-			<a href="<?php echo esc_url( $data['url'] ); ?>">
-				<div class="<?php echo esc_attr( $data['class'] ); ?>" data-tab="<?php echo esc_attr( $data['slug'] ); ?>">
-					<span class="dashicons <?php echo esc_attr( $data['icon'] ); ?>"></span>
-					<span class="label">
-						<?php echo esc_html( $data['tab'] ); ?>
-					</span>
-				</div>
-			</a>
-			<?php
 		}
 
 		/**

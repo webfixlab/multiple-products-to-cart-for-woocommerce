@@ -36,13 +36,6 @@
         }
         stickyNav(){
             $( '.mpc-nav' ).toggleClass( 'mpc-sticky', $( window ).scrollTop() > this.navTop );
-
-            // const sidebar   = $( '.mpcdp_settings_sidebar' )[0];
-            // const stickyTab = $( '.mpcdp_sidebar_tabs.is-affixed .inner-wrapper-sticky' );
-            // if( ! sidebar || ! stickyTab || 0 === sidebar.length || 0 === stickyTab.length ){
-            //     return;
-            // }
-            // stickyTab.css( 'width', `${sidebar.clientWidth}px` );
         }
 	}
 	new MPCAdminTable();
