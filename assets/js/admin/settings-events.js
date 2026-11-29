@@ -14,7 +14,7 @@
 		initEventTriggers(){
 			$( 'input[name="wmc_redirect"]' ).on( 'click', e => this.redirectOpt( e ) );
 			$( '.mpc-switch-state' ).on( 'click', e => this.toggleSwitch( e ) );
-			$( '.mpcdp_submit_button' ).on( 'click', () => this.setSortedColumns() );
+			$( '.mpc-save-settings' ).on( 'click', () => this.setSortedColumns() );
 
 			$( 'button.mpc-create-grids' ).on( 'click', ( e ) => this.createGrids( e ) );
             $( 'button.mpc-delete-grids' ).on( 'click', ( e ) => this.deleteGrids( e ) );

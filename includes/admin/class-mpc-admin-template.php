@@ -92,7 +92,7 @@ if ( ! class_exists( 'MPC_Admin_Template' ) ) {
 
 			$btn_text = ! empty( $table_id ) ? esc_html__( 'Update Table', 'multiple-products-to-cart-for-woocommerce' ) : ( 'new-table' === $tab ? esc_html__( 'Create Table', 'multiple-products-to-cart-for-woocommerce' ) : esc_html__( 'Save Changes', 'multiple-products-to-cart-for-woocommerce' ) );
 			?>
-			<button class="mpc-submit">
+			<button class="mpc-submit mpc-save-settings">
 				<svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Save settings">
 					<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
 					<polyline points="17 21 17 13 7 13 7 21" />

@@ -113,7 +113,7 @@
 	padding: 18px 15px;
 	color: #2b3d49;
 	cursor: pointer;
-	border-bottom: 1px solid #d3cece;
+	border-bottom: 1px solid #8f8f8f;
 }
 .mpc-nav a, button.mpc-submit span.label{
 	font-size: 16px;
@@ -769,12 +769,6 @@ a .mpcasc-reset .button-secondary{
 .mpcdp_settings_option .mpcdp_row.row-column-sorting{
 	align-items: normal;
 }
-.mpcdp_submit_button .save-text.save-text-mobile{
-	display:none
-}
-#export .mpcdp_settings_submit .submit, #export .mpcdp_settings_submit button.mpcdp_submit_button, .mpcdp_settings_submit .submit input#submit, #import .mpcdp_settings_submit .submit, #import .mpcdp_settings_submit button.mpcdp_submit_button, .mpcdp_settings_submit .submit input#submit{
-	margin: 0;
-}
 .choicesdp .choices__list--multiple .choices__item{
 	background-color: #787878;
 	border-color: #787878;
@@ -888,12 +882,6 @@ a .mpcasc-reset .button-secondary{
 	}
 	#mpcdp_settings #middle-content{
 		width: 100%
-	}
-	.mpcdp_submit_button .save-text{
-		display:none
-	}
-	.mpcdp_submit_button .save-text.save-text-mobile{
-		display:block
 	}
 }
 @media screen and (max-width: 960px){
