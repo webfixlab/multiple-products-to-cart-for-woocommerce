@@ -116,7 +116,6 @@ if ( ! class_exists( 'MPC_Admin_Template' ) ) {
 			<div class="mpc-notice">
 				<span class="dashicons dashicons-saved"></span>
 				<span class="mpc-notice-text"><?php echo esc_html( $notice['msg'] ); ?></span>
-				</div> -->
 			</div>
 			<?php
 		}
