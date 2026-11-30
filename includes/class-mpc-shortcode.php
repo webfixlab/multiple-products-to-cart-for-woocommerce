@@ -125,11 +125,20 @@ if ( ! class_exists( 'MPC_Shortcode' ) ) {
 				return array();
 			}
 
+			// strip shortcode to extract only the attributes.
 			$shortcode = str_replace( '[', '', $shortcode );
 			$shortcode = str_replace( ']', '', $shortcode );
 			$shortcode = str_replace( 'woo-multi-cart', '', $shortcode );
+			$shortcode = empty( $shortcode ) ? array() : shortcode_parse_atts( $shortcode );
 
-			return empty( $shortcode ) ? array() : shortcode_parse_atts( $shortcode );
+			// recovery of missing attribute values.
+			foreach( $atts as $key => $val ){
+				if( ! isset( $shortcode[ $key ] ) || empty( $shortcode[ $key ] ) ){
+					$shortcode[ $key ] = $val;
+				}
+			}
+
+			return $shortcode;
 		}
 
 		/**
