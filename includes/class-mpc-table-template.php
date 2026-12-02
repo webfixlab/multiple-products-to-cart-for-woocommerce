@@ -225,7 +225,7 @@ if ( ! class_exists( 'MPC_Table_Template' ) ) {
 			self::setup_frontend_data();
 
 			$image_id = $product->get_image_id();
-			$thumb    = empty( $image_id ) ? self::$data['image']['thumb'] : wp_get_attachment_image_url( $image_id, 'thumbnail' );
+			$thumb    = empty( $image_id ) ? self::$data['image']['thumb'] : wp_get_attachment_image_url( $image_id, 'medium' );
 			$full     = empty( $image_id ) ? self::$data['image']['full'] : wp_get_attachment_image_url( $image_id, 'large' );
 			?>
 			<div class="mpcpi-wrap">
