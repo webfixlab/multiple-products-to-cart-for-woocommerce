@@ -230,7 +230,7 @@ if ( ! class_exists( 'MPC_Table_Template' ) ) {
 			?>
 			<div class="mpcpi-wrap">
 				<?php self::display_on_sale( $product ); ?>
-				<img src="<?php echo esc_url( $thumb ); ?>" class="mpc-product-image attachment-<?php echo esc_attr( $thumb ); ?> size-<?php echo esc_attr( $thumb ); ?>" alt="" data-fullimage="<?php echo esc_url( $full ); ?>">
+				<img src="<?php echo esc_url( $thumb ); ?>" class="attachment-<?php echo esc_attr( $thumb ); ?> size-<?php echo esc_attr( $thumb ); ?>" alt="" data-fullimage="<?php echo esc_url( $full ); ?>">
 			</div>
 			<?php do_action( 'init_mpc_gallery', $product ); ?>
 			<?php
