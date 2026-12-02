@@ -630,11 +630,8 @@ span.mpc-blank {
 	table.mpc-wrap img{
 		border: none;
 	}
-	table.mpc-wrap tbody tr.mpc-grid td > div.mpc-product-quantity input[type="number"] {
-		border: 1px solid #898989;
-		box-shadow: none;
-		border-radius: 4px;
-		padding: 4px 10px;
+	.wfl-sale{
+		font-size: 15px;
 	}
 	.total-row.mpc-fixed-total-m {
 		bottom: 0;

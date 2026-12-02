@@ -686,7 +686,7 @@ if ( ! class_exists( 'MPC_Core_Data' ) ) {
 							'desc'        => '',
 							'placeholder' => '120',
 							'min'         => 50,
-							'max'         => 152,
+							'max'         => 220,
 						),
 					),
 				),
