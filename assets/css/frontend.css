@@ -164,6 +164,8 @@ table.mpc-wrap img:hover {
 }
 .mpc-product-title a{
 	text-decoration: underline;
+	font-size: 18px;
+	color: #000;
 }
 table.mpc-wrap td select:last-of-type {
 	margin-bottom: 0;
@@ -485,9 +487,9 @@ span.mpc-blank {
 	font-size: 13px;
 }
 .mpc-product-desc {
-    color: #7e7e7e;
+    color: #475569;
 	margin: 0;
-	font-size: 15px;
+	font-size: 16px;
 }
 /* Mobile CSS */
 @media screen and (max-width: 767px) {
