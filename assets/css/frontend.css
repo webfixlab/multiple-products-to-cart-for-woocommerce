@@ -23,6 +23,7 @@
 	border: 1px solid #ccc;
 	color: #565656;
 	height: 31px;
+	flex: 1 1 0;
 }
 #brx-content select.mpc-orderby, #brx-content td.mpc-product-variation select{
 	padding: 0 25px 0 10px;
@@ -158,30 +159,35 @@ table.mpc-wrap img {
 	max-width: none;
 	border-radius: 4px;
 	border: 1px solid #c9c9c9;
-}
-table.mpc-wrap img:hover {
 	cursor: pointer;
+}
+table.mpc-wrap tbody tr td.mpc-product-image {
+	width: 1%;
 }
 .mpc-product-title a{
 	text-decoration: underline;
 	font-size: 18px;
 	color: #000;
 }
-table.mpc-wrap td select:last-of-type {
-	margin-bottom: 0;
-}
 .mpc-wrap input.input-text.qty.text {
 	padding: 6px 3px;
 	width: 45px;
 	border-radius: 0;
+}
+table.mpc-wrap tbody tr .mpc-product-variation {
+	display: flex;
+	gap: 10px;
+}
+table.mpc-wrap tbody tr .mpc-product-variation .row-variation-data{
+	display: none;
 }
 .mpc-clear-variations {
 	display: block;
 	box-shadow: none;
 	margin: 5px 0 0 0;
 }
-td.mpc-product-variation select {
-  margin-bottom: 5px;
+table.mpc-wrap tbody tr .mpc-product-variation select {
+	margin-bottom: 5px;
 }
 .mpc-stock-out {
 	font-size: 14px;
@@ -456,7 +462,7 @@ span.mpc-single-add:hover {
 	background: #505050;
 }
 td.mpc-product-quantity input[type="number"] {
-	width: 55px;
+	width: 85px;
     height: 34px;
 	padding: 0;
     text-align: center;
@@ -509,6 +515,7 @@ span.mpc-blank {
 	.mpc-table-header.mpc-fixed-filter{
 		white-space: collapse;
 		margin-left: -30px;
+		right: 0;
 	}
 	.mpc-table-header.mpc-fixed-filter > div{
 		padding: 9px 0 2px 10px;
@@ -554,24 +561,26 @@ span.mpc-blank {
 	.wp-theme-Avada table.mpc-wrap tbody{
 		background-color: transparent !important;
 	}
+	table.mpc-wrap tbody tr{
+		margin-bottom: 20px;
+		border-radius: 5px;
+		box-shadow: 0 1px 5px 0 rgb(17 17 17 / 31%);
+	}
 	table.mpc-wrap tbody tr, table.mpc-wrap tbody td {
 		display: block;
 	}
-	table.mpc-wrap tbody tr, #content table.mpc-wrap tbody tr, #main-content table.mpc-wrap tbody tr, #brx-content table.mpc-wrap tbody tr, main table.mpc-wrap tr{
-		border: 1px solid #e2e8f0;
-		margin-bottom: 30px;
+	table.mpc-wrap tbody tr td{
+		padding: 0 15px 10px 15px;
+	}
+	table.mpc-wrap tbody tr td.mpc-product-image{
 		padding: 0;
-		background-color: #f5f5f7;
-		border-radius: 5px;
-		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+		width: 100%;
 	}
-	main table.mpc-wrap tbody tr{
-		padding: 10px;
+	table.mpc-wrap tbody tr .mpc-product-image img{
+		width: 100%;
 	}
-	table.mpc-wrap tbody tr:after {
-		content: "";
-		display: table;
-		clear: both;
+	table.mpc-wrap tbody tr .mpc-product-variation:has(.mpc-blank){
+		display: none;
 	}
 	table.mpc-wrap tbody tr.mpc-search-empty {
 		min-height: auto;
@@ -579,26 +588,12 @@ span.mpc-blank {
 	table.mpc-wrap tbody tr.total-row {
 		text-align: right;
 	}
-	table.mpc-wrap tbody tr td, main table.mpc-wrap tbody tr td{
-		margin-top: 10px;
-		border: none;
-		padding: 0 0 10px 0;
-	}
-	#content table.mpc-wrap tbody tr td, #main-content table.mpc-wrap tbody tr td, #brx-content table.mpc-wrap tbody tr td, main table.mpc-wrap tbody tr td{
-		padding: 0;
-		margin-bottom: 10px;
-		text-align: left;
-		background-color: #f5f5f7;
-	}
 	table.mpc-wrap tbody tr.mpc-search-empty td {
 		padding-left: 10px;
 	}
 	table.mpc-wrap tbody tr.total-row td {
 		display: inline-block;
 		text-align: left;
-	}
-	table.mpc-wrap tbody td.mpc-product-buy {
-		position: static;
 	}
 	table.mpc-wrap tbody tr:nth-child(2n) td {
 		background: #f5f5f7;
@@ -616,21 +611,16 @@ span.mpc-blank {
 		border-bottom: none;
 	}
 	table.mpc-wrap tbody tr td:last-child, #content table.mpc-wrap tbody tr td:last-child, #main-content table.mpc-wrap tbody tr td:last-child, #brx-content table.mpc-wrap tbody tr td:last-child, main table.mpc-wrap tbody tr td:last-child, .wp-theme-Avada table.mpc-wrap tbody tr td:last-child{
-		margin-bottom: 0;
-		padding-bottom: 0;
+		padding-bottom: 15px;
 		text-align: left;
-	}
-	#content table.mpc-wrap tbody tr td.mpc-product-image, #main-content table.mpc-wrap tbody tr td.mpc-product-image, #brx-content table.mpc-wrap tbody tr td.mpc-product-image, #main table.mpc-wrap tbody tr td.mpc-product-image, main table.mpc-wrap tbody tr td.mpc-product-image {
-		padding-left: 0;
-		position: absolute;
-		top: 8px;
-		left: 8px;
-	}
-	#content table.mpc-wrap tbody tr:not(:has(.mpc-product-image)) td, #main-content table.mpc-wrap tbody tr:not(:has(.mpc-product-image)) td, #brx-content table.mpc-wrap tbody tr:not(:has(.mpc-product-image)) td, #main table.mpc-wrap tbody tr:not(:has(.mpc-product-image)) td, main table.mpc-wrap tbody tr:not(:has(.mpc-product-image)) td{
-		padding-left: 0px;
 	}
 	table.mpc-wrap img{
 		border: none;
+	}
+	table.mpc-wrap tbody tr .mpc-product-buy {
+		position: absolute;
+		right: 0;
+		bottom: 5px;
 	}
 	.wfl-sale{
 		font-size: 15px;

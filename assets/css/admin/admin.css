@@ -211,7 +211,7 @@ button.mpc-submit.mpc-file-btn{
 	font-weight: 600
 }
 .mpcdp_option_description{
-	font-size: 1em;
+	font-size: 14px;
 	padding: 0;
 	color: #b3b0b0;
 	transition:all .3s ease-in-out;
@@ -220,7 +220,6 @@ button.mpc-submit.mpc-file-btn{
 }
 .mpcdp_option_description:hover{
 	color: #000;
-	font-size: 14px;
 }
 .mpcdp_option_description a{
 	text-decoration:none;
@@ -839,14 +838,17 @@ a .mpcasc-reset .button-secondary{
 .mpc-info, .mpc-warn {
 	margin-top: 15px;
 	padding: 10px;
+	color: #000;
 }
 .mpc-info{
-	background: #dce6fd;
+	border: 1px solid #6693ff;
 	border-left: 5px solid #6693ff;
+	background-color: #c9f2ff;
 }
 .mpc-warn {
-	background: #ffcece;
+	border: 1px solid #bc5252;
 	border-left: 5px solid #bc5252;
+	background-color: #ffe6e6;
 }
 @media screen and (max-width: 1600px){
 	.switch-field label{

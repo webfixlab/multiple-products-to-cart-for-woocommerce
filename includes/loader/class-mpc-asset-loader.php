@@ -146,7 +146,7 @@ if ( ! class_exists( 'MPC_Asset_Loader' ) ) {
 				.mpc-wrap thead tr th, .mpc-pagenumbers span.current, .mpc-fixed-header table thead tr th{
 					background: {$hnp_background}; color: {$hnp_color};
 				}
-				td.mpc-product-image, .mpcp-gallery, table.mpc-wrap img{
+				.mpcp-gallery, table.mpc-wrap img{
 					width: {$image_size}px;
 				}
 			";
@@ -178,23 +178,6 @@ if ( ! class_exists( 'MPC_Asset_Loader' ) ) {
 			} else {
 				$css .= 'text-decoration: none; }';
 			}
-
-			$tr_height      = $image_size + 17;
-			$gallery_height = $image_size + ceil( ( $image_size * 47 ) / 100 ) + 24;
-			$padding_left   = $image_size + 13;
-			$css           .= "
-				@media screen and (max-width: 767px) {
-					table.mpc-wrap tbody tr{
-						min-height: {$tr_height}px;
-					}
-					table.mpc-wrap tbody tr:has(.gallery-item){
-						min-height: {$gallery_height}px;
-					}
-					#content table.mpc-wrap tbody tr td, #main-content table.mpc-wrap tbody tr td, #brx-content table.mpc-wrap tbody tr td, #main table.mpc-wrap tbody tr td, main table.mpc-wrap tbody tr td{
-						padding-left: {$padding_left}px;
-					}
-				}
-			";
 
 			ob_start();
 			do_action( 'mpc_dynamic_css' );
