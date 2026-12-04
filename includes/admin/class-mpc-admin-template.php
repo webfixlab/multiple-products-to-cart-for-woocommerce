@@ -224,13 +224,23 @@ if ( ! class_exists( 'MPC_Admin_Template' ) ) {
 		 * @param string $pro_state Pro state.
 		 */
 		public static function column_sorting( $pro_state ) {
-			$value = get_option( 'wmc_sorted_columns' );
+			$saved = get_option( 'wmc_sorted_columns' );
 
-			$column_labels  = MPC_Core_Data::get_columns();
-			$active_columns = ! empty( $value ) && ! is_array( $value ) ? explode( ',', str_replace( array( ' ', 'wmc_ct_' ), '', $value ) ) : array( 'image', 'product', 'price', 'variation', 'quantity', 'buy' );
+			$columns = empty( $saved ) ? array( 'image', 'product', 'price', 'variation', 'quantity', 'buy' ) : $saved;
+			// create array.
+			$columns = ! is_array( $columns ) ? explode( ',', str_replace( ' ', ',', $columns ) ) : $columns;
+			// strip extenstion.
+			$columns = str_replace( 'wmc_ct_', '', $columns );
+			// filter out pro columns.
+			$columns = empty( $pro_state ) ? array_diff( $columns, array( 'category', 'stock', 'tag', 'sku', 'rating' ) ) : $columns;
+
+
+			// $active_columns = ! empty( $value ) && ! is_array( $value ) ? explode( ',', str_replace( array( ' ', 'wmc_ct_' ), '', $value ) ) : array( 'image', 'product', 'price', 'variation', 'quantity', 'buy' );
 
 			// remove pro columns on free version.
-			$active_columns = empty( $pro_state ) ? array_diff( $active_columns, array( 'category', 'stock', 'tag', 'sku', 'rating' ) ) : $active_columns;
+			// $active_columns = empty( $pro_state ) ? array_diff( $active_columns, array( 'category', 'stock', 'tag', 'sku', 'rating' ) ) : $active_columns;
+			// error_log( 'active columns' );
+			// error_log( print_r( $columns, true ) );
 			?>
 			<div class="mpcdp_settings_section">
 				<div class="mpcdp_settings_section_title"><?php echo esc_html__( 'Column Sorting', 'multiple-products-to-cart-for-woocommerce' ); ?></div>
@@ -241,23 +251,16 @@ if ( ! class_exists( 'MPC_Admin_Template' ) ) {
 				</div>
 				<div class="mpcdp_settings_toggle mpcdp_container" id="column-sorting">
 					<div class="mpcdp_settings_option visible">
-						<div class="mpcdp_row">
-							<div class="mpcdp_settings_option_description col-md-6">
-								<div class="mpcdp_option_label"><?php echo esc_html__( 'Active Columns', 'multiple-products-to-cart-for-woocommerce' ); ?></div>
-								<?php self::display_sorted_columns( $active_columns, $column_labels, $pro_state ); ?>
-							</div>
-							<div class="mpcdp_settings_option_description col-md-6">
-								<div class="mpcdp_option_label"><?php echo esc_html__( 'Inactive Columns', 'multiple-products-to-cart-for-woocommerce' ); ?></div>
-								<?php self::display_sorted_columns( array_diff( array_keys( $column_labels ), $active_columns ), $column_labels, $pro_state ); ?>
-							</div>
-						</div>
+						<?php MPC_Modules_Column_Sort::render( 0, array(
+							'columns' => $columns,
+						), $pro_state ); ?>
 					</div>
 				</div>
 				<input
 					class="mpc-sorted-cols"
 					type="hidden"
 					name="wmc_sorted_columns"
-					value="<?php echo esc_html( $value ); ?>">
+					value="<?php echo esc_html( $saved ); ?>">
 			</div>
 			<?php
 			wp_nonce_field( 'mpc_col_sort_save', 'mpc_col_sort' );
@@ -303,49 +306,6 @@ if ( ! class_exists( 'MPC_Admin_Template' ) ) {
 			<div class="mpcdp_settings_option_ribbon mpcdp_settings_option_ribbon_new">
 				<?php echo esc_html__( 'PRO', 'multiple-products-to-cart-for-woocommerce' ); ?>
 			</div>
-			<?php
-		}
-
-		/**
-		 * Display sorted table columns
-		 *
-		 * @param array  $columns       All table columns.
-		 * @param array  $column_labels Column labels.
-		 * @param string $pro_state     Pro state.
-		 */
-		private static function display_sorted_columns( $columns, $column_labels, $pro_state ) {
-			?>
-			<div class="mpc-sortable mpca-sorted-options">
-				<ul id="<?php echo ! empty( $pro_state ) ? 'active' : 'inactive'; ?>-mpc-columns" class="connectedSortable ui-sortable">
-					<?php
-					foreach ( $columns as $column ) {
-						self::display_column_widget( $column, $column_labels, $pro_state );
-					}
-					?>
-				</ul>
-			</div>
-			<?php
-		}
-
-		/**
-		 * Display sorted table column item
-		 *
-		 * @param string $column        Column slug.
-		 * @param array  $column_labels Column labels.
-		 * @param string $pro_state     Pro state.
-		 */
-		private static function display_column_widget( $column, $column_labels, $pro_state ) {
-			$label  = get_option( 'wmc_ct_' . esc_attr( $column ), $column_labels[ $column ] );
-			$no_pro = empty( $pro_state ) && in_array( $column, array( 'category', 'stock', 'tag', 'sku', 'rating' ), true );
-			?>
-			<li
-				class="ui-sortable-handle <?php echo 'variation' === $column || $no_pro ? 'mpc-stone-col' : 'ui-state-default'; ?>"
-				data-meta_key="wmc_ct_<?php echo esc_attr( $column ); ?>">
-				<?php if ( $no_pro ) : ?>
-					<span><?php echo esc_html__( 'PRO', 'multiple-products-to-cart-for-woocommerce' ); ?></span>
-				<?php endif; ?>
-				<?php echo esc_html( $label ); ?>
-			</li>
 			<?php
 		}
 

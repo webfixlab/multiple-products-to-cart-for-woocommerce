@@ -248,12 +248,15 @@ if ( ! class_exists( 'MPC_Admin_Save_Settings' ) ) {
 			if ( ! isset( $_POST['mpc_col_sort'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['mpc_col_sort'] ) ), 'mpc_col_sort_save' ) ) {
 				return;
 			}
-
+			
 			if ( ! isset( $_POST['wmc_sorted_columns'] ) || empty( $_POST['wmc_sorted_columns'] ) ) {
 				return;
 			}
+			
+			$columns = sanitize_text_field( wp_unslash( $_POST['wmc_sorted_columns'] ) );
+			$columns = empty( $columns ) ? array() : explode( ',', str_replace( ' ', '', $columns ) );
 
-			update_option( 'wmc_sorted_columns', sanitize_text_field( wp_unslash( $_POST['wmc_sorted_columns'] ) ) );
+			update_option( 'wmc_sorted_columns', $columns );
 
 			self::$notice = array(
 				'status' => 'success',
