@@ -227,20 +227,9 @@ if ( ! class_exists( 'MPC_Admin_Template' ) ) {
 			$saved = get_option( 'wmc_sorted_columns' );
 
 			$columns = empty( $saved ) ? array( 'image', 'product', 'price', 'variation', 'quantity', 'buy' ) : $saved;
-			// create array.
 			$columns = ! is_array( $columns ) ? explode( ',', str_replace( ' ', ',', $columns ) ) : $columns;
-			// strip extenstion.
 			$columns = str_replace( 'wmc_ct_', '', $columns );
-			// filter out pro columns.
 			$columns = empty( $pro_state ) ? array_diff( $columns, array( 'category', 'stock', 'tag', 'sku', 'rating' ) ) : $columns;
-
-
-			// $active_columns = ! empty( $value ) && ! is_array( $value ) ? explode( ',', str_replace( array( ' ', 'wmc_ct_' ), '', $value ) ) : array( 'image', 'product', 'price', 'variation', 'quantity', 'buy' );
-
-			// remove pro columns on free version.
-			// $active_columns = empty( $pro_state ) ? array_diff( $active_columns, array( 'category', 'stock', 'tag', 'sku', 'rating' ) ) : $active_columns;
-			// error_log( 'active columns' );
-			// error_log( print_r( $columns, true ) );
 			?>
 			<div class="mpcdp_settings_section">
 				<div class="mpcdp_settings_section_title"><?php echo esc_html__( 'Column Sorting', 'multiple-products-to-cart-for-woocommerce' ); ?></div>
@@ -251,16 +240,14 @@ if ( ! class_exists( 'MPC_Admin_Template' ) ) {
 				</div>
 				<div class="mpcdp_settings_toggle mpcdp_container" id="column-sorting">
 					<div class="mpcdp_settings_option visible">
-						<?php MPC_Modules_Column_Sort::render( 0, array(
-							'columns' => $columns,
-						), $pro_state ); ?>
+						<?php MPC_Modules_Column_Sort::render( -1, array( 'columns' => $columns ), $pro_state ); ?>
 					</div>
 				</div>
 				<input
 					class="mpc-sorted-cols"
 					type="hidden"
 					name="wmc_sorted_columns"
-					value="<?php echo esc_html( $saved ); ?>">
+					value="<?php echo esc_html( implode( ',', $columns ) ); ?>">
 			</div>
 			<?php
 			wp_nonce_field( 'mpc_col_sort_save', 'mpc_col_sort' );

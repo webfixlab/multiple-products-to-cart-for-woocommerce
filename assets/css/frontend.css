@@ -605,11 +605,10 @@ span.mpc-blank {
 	table.mpc-wrap tbody tr td:nth-child(-n + 2) {
 		margin-top: 0;
 	}
-	table.mpc-wrap tbody tr:last-child, #content table.mpc-wrap tbody tr:last-child, #main-content table.mpc-wrap tbody tr:last-child, #brx-content table.mpc-wrap tbody tr:last-child, main table.mpc-wrap tbody tr:last-child{
+	table.mpc-wrap tbody tr td:last-child, #content table.mpc-wrap tbody tr:last-child td, #main-content table.mpc-wrap tbody tr:last-child td, #brx-content table.mpc-wrap tbody tr:last-child td, .entry-content table.mpc-wrap tbody tr:last-child td, main table.mpc-wrap tbody tr:last-child td {
 		margin-bottom: 0;
-	}
-	#content table.mpc-wrap tbody tr:last-child td, #main-content table.mpc-wrap tbody tr:last-child td, #brx-content table.mpc-wrap tbody tr:last-child td, .entry-content table.mpc-wrap tbody tr:last-child td, main table.mpc-wrap tbody tr:last-child td {
 		border-bottom: none;
+		text-align: left;
 	}
 	table.mpc-wrap img{
 		border: none;

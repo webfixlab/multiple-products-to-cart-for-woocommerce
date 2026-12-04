@@ -51,39 +51,21 @@ if ( ! class_exists( 'MPC_Modules_Column_Sort' ) ) {
 
 			// saved active columns.
 			$value = ! isset( self::$atts[ 'columns' ] ) || empty( self::$atts[ 'columns' ] ) ? get_option( 'wmc_sorted_columns' ) : self::$atts[ 'columns' ];
-			error_log( 'given att columns' );
-			error_log( print_r( $value, true ) );
-			// error_log( print_r( $atts['columns'], true ) );
-
 
 			$cols = empty( $value ) ? array( 'image', 'product', 'price', 'variation', 'quantity', 'buy' ) : $value;
-			// create array.
 			$cols = ! is_array( $cols ) ? explode( ',', str_replace( ' ', ',', $cols ) ) : $cols;
-			// strip extenstion.
 			$cols = str_replace( 'wmc_ct_', '', $cols );
-			// filter out pro colums.
 			$cols = empty( $pro_state ) ? array_diff( $cols, array( 'category', 'stock', 'tag', 'sku', 'rating' ) ) : $cols;
-
-
-
-			// strip keys prefix.
-			// $cols = ! empty( $value ) && ! is_array( $value ) ? explode( ',', str_replace( array( ' ', 'wmc_ct_' ), '', $value ) ) : array( 'image', 'product', 'price', 'variation', 'quantity', 'buy' );
-			
-			// remove pro columns on free version.
-			// $cols = empty( self::$pro_state ) ? array_diff( $cols, array( 'category', 'stock', 'tag', 'sku', 'rating' ) ) : $cols;
 			
 			// get default column labels.
 			$all_labels = MPC_Core_Data::get_columns();
-
-			error_log( 'final active columns' );
-			error_log( print_r( $cols, true ) );
 			?>
 			<div class="mpcdp_row row-column-sorting">
 				<input
 					type="hidden"
 					class="mpc-sorted-cols"
 					name="columns"
-					value="<?php echo esc_html( $value ); ?>">
+					value="<?php echo esc_html( implode( ',', $cols ) ); ?>">
 				<div class="col-md-6 mpc-widget-sorting">
 					<div class="mpcdp_option_label"><?php echo esc_html__( 'Active Columns', 'multiple-products-to-cart-for-woocommerce' ); ?></div>
 					<ul class="mpc-sortable mpc-sortable-active">

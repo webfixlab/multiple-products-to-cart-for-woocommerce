@@ -249,14 +249,13 @@ if ( ! class_exists( 'MPC_Admin_Save_Settings' ) ) {
 				return;
 			}
 			
-			if ( ! isset( $_POST['wmc_sorted_columns'] ) || empty( $_POST['wmc_sorted_columns'] ) ) {
-				return;
+			if ( isset( $_POST['wmc_sorted_columns'] ) && ! empty( $_POST['wmc_sorted_columns'] ) ) {
+				$columns = sanitize_text_field( wp_unslash( $_POST['wmc_sorted_columns'] ) );
+				$columns = empty( $columns ) ? array() : explode( ',', str_replace( ' ', '', $columns ) );
+				update_option( 'wmc_sorted_columns', $columns );
 			}
-			
-			$columns = sanitize_text_field( wp_unslash( $_POST['wmc_sorted_columns'] ) );
-			$columns = empty( $columns ) ? array() : explode( ',', str_replace( ' ', '', $columns ) );
 
-			update_option( 'wmc_sorted_columns', $columns );
+			do_action( 'mpc_global_columns_saved' );
 
 			self::$notice = array(
 				'status' => 'success',
