@@ -270,7 +270,6 @@ if ( ! class_exists( 'MPC_Admin_Template' ) ) {
 		 */
 		private static function column_sorting_desc( $pro_state ) {
 			?>
-			<span class="dashicons dashicons-list-view"></span>
 			<div class="mpcdp_settings_option_description">
 				<?php self::pro_ribbon( $pro_state ); ?>
 				<div class="mpcdp_option_label"><?php echo esc_html__( 'Manage Product Table Columns', 'multiple-products-to-cart-for-woocommerce' ); ?></div>

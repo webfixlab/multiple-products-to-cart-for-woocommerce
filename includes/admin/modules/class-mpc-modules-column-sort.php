@@ -166,20 +166,5 @@ if ( ! class_exists( 'MPC_Modules_Column_Sort' ) ) {
 			</div>
 			<?php
 		}
-
-		/**
-		 * Display all grid sections
-		 */
-		private static function display_grids(){
-			
-			if( ! empty( $saved ) ){
-				return;
-			}
-			?>
-			<ul class="mpc-sortable"></ul>
-			<ul class="mpc-sortable"></ul>
-			<ul class="mpc-sortable"></ul>
-			<?php
-		}
 	}
 }

@@ -79,7 +79,6 @@ if ( ! class_exists( 'MPC_Admin_Migration_Template' ) ) {
 		 */
 		private static function page_desc() {
 			?>
-			<span class="dashicons dashicons-<?php echo 'export' === self::$settings_tab ? 'download' : 'upload'; ?>"></span>
 			<div class="mpcdp_settings_option_description">
 				<?php self::pro_ribbon(); ?>
 				<div class="mpcdp_option_label">
