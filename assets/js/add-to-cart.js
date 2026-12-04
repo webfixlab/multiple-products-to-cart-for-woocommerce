@@ -21,8 +21,7 @@
             $( '.mpc-fixed-cart' ).on( 'click', ( e ) => this.triggerAddToCart( e ) );
         }
         addToCart( cart, wrap ){
-            if( $.isEmptyObject( cart ) ){
-                this.validationNotice( wrap, cart );
+            if( ! this.isValidRequest( cart, wrap ) ){
                 return;
             }
 
@@ -40,17 +39,42 @@
 
             this.sendAddToCartRequest( cart, wrap );
         }
-        validationNotice( wrap, cartData ) {
+        isValidRequest( cart, wrap ){
+            // actually, mark everything.
+            let isValid = true;
             wrap.find( 'tbody tr.cart_item' ).each( ( _, el ) => {
-                this.markQtyField( $( el ) );
-                this.markCheckBox( $( el ) );
-                this.markVariationAtts( $( el ) );
+                const rowValid = this.hasValidRow( $( el ) ); // to retain false priority.
+                isValid = isValid && rowValid; // to retain false priority.
             } );
-            
-            this.addNotice( `<p class="woocommerce-error">${ mpc_frontend.cart_error }</p>`, wrap );
 
-            $( 'html, body' ).animate( { scrollTop: wrap.offset().top - 60 }, 'slow' );
-            setTimeout( () => wrap.find( '.woo-notices' ).remove(), 5000 );
+            // add notice.
+            if( ! isValid ){
+                this.addNotice( `<p class="woocommerce-error">${ mpc_frontend.cart_error }</p>`, wrap );
+                $( 'html, body' ).animate( { scrollTop: wrap.offset().top - 60 }, 'slow' );
+                setTimeout( () => wrap.find( '.woo-notices' ).remove(), 5000 );
+            }
+            return isValid;
+        }
+        hasValidRow( row ){
+            // follow hierarchy.
+            const checkBox = row.find( 'input[type="checkbox"]' ); // buy checkbox.
+            if( checkBox && checkBox.length > 0 ){
+                checkBox.toggleClass( 'mpc-faulty', ! checkBox.is( ':checked' ) );
+            }
+
+            const qtyField = row.find( '.mpc-product-quantity input[type="number"]' ); // quantity field.
+            if( qtyField && qtyField.length > 0 ){
+                qtyField.toggleClass( 'mpc-faulty', 0 === qtyField.val().length || qtyField.val() < 1 );
+            }
+
+            let attValid = true; // variable ok.
+            row.find( 'select.mpc-var-att' ).each( ( _, el ) => {
+                const val = $( el ).find( 'option:selected' ).val(); // selected value.
+                attValid = val.length > 0;
+                $( el ).toggleClass( 'mpc-faulty', 0 === val.length );
+            } );
+
+            return checkBox.is( ':checked' ) && qtyField.val() > 0 && attValid;
         }
         addNotice( msg, wrap ){
             wrap.find( '.mpc-notice' ).remove();
@@ -59,44 +83,7 @@
             }
             wrap.prepend( `<div class="woo-notices mpc-notice">${ msg }</div>` );
         }
-        markQtyField( row ){
-            const qtyField = row.find( '.mpc-product-quantity input[type="number"]' );
-            if( ! qtyField || 0 === qtyField.length ){
-                return;
-            }
 
-            const qty = qtyField.val().length > 0 ? parseInt( qtyField.val() ) : 0;
-            if( qty > 1 ){
-                qtyField.removeClass( 'mpc-faulty' );
-                return;
-            }
-            
-            // add marker.
-            qtyField.addClass( 'mpc-faulty' );
-        }
-        markCheckBox( row ){
-            const checkBox = row.find( 'input[type="checkbox"]' );
-            if( checkBox.is( ':checked' ) ){
-                checkBox.removeClass( 'mpc-faulty' );
-                return;
-            }
-            checkBox.addClass( 'mpc-faulty' );
-        }
-        markVariationAtts( row ){
-            const total = row.find( 'select.mpc-var-att' ).length;
-            if( 0 === total ){
-                return;
-            }
-            
-            row.find( 'select.mpc-var-att' ).each( ( _, att ) => {
-                const optVal = $( att ).find( 'option:selected' ).val();
-                if( 0 === optVal.length ){
-                    $( att ).addClass( 'mpc-faulty' );
-                }else{
-                    $( att ).removeClass( 'mpc-faulty' );
-                }
-            } );
-        }
         cartConfirmation( wrap, cart ){
             const fields = { qty: false, buy: false }; // if quantity and buy checkbox fields found on the table.
             wrap.find( 'table.mpc-wrap tr.cart_item' ).each( ( _, row ) => {

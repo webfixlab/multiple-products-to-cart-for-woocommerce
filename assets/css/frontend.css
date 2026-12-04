@@ -474,7 +474,7 @@ td.mpc-product-quantity input[type="number"]:disabled {
 	border: 1px solid red;
 }
 .mpc-container input[type="checkbox"].mpc-faulty{
-	outline: 1px solid red;
+	box-shadow: 0 0 0 1px #fa3737;
 }
 /* Avada theme support start */
 body.wp-theme-Avada .mpc-container a{
