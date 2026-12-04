@@ -121,6 +121,7 @@
             return msg.length > 0 ? mpc_frontend.cart_confirm.msg.replace( '%s', msg ) : '';
         }
         sendAddToCartRequest( cart, wrap ){
+            $( '.mpc-cart-messege' ).empty();
             window.mpcHooks.doAction( 'mpc_spinner', 'load', wrap );
             // remove loading animation.
             $.ajax({
