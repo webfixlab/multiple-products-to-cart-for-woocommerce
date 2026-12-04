@@ -41,10 +41,10 @@
         }
         isValidRequest( cart, wrap ){
             // actually, mark everything.
-            let isValid = true;
+            let isValid = false;
             wrap.find( 'tbody tr.cart_item' ).each( ( _, el ) => {
                 const rowValid = this.hasValidRow( $( el ) ); // to retain false priority.
-                isValid = isValid && rowValid; // to retain false priority.
+                isValid = isValid || rowValid; // to retain false priority.
             } );
 
             // add notice.
@@ -53,28 +53,39 @@
                 $( 'html, body' ).animate( { scrollTop: wrap.offset().top - 60 }, 'slow' );
                 setTimeout( () => wrap.find( '.woo-notices' ).remove(), 5000 );
             }
+            
+            wrap.find( 'tbody tr.cart_item' ).each( ( _, el ) => this.applyFaultClass( $( el ), false === isValid ) );
+            
             return isValid;
         }
         hasValidRow( row ){
             // follow hierarchy.
             const checkBox = row.find( 'input[type="checkbox"]' ); // buy checkbox.
-            if( checkBox && checkBox.length > 0 ){
-                checkBox.toggleClass( 'mpc-faulty', ! checkBox.is( ':checked' ) );
-            }
-
             const qtyField = row.find( '.mpc-product-quantity input[type="number"]' ); // quantity field.
-            if( qtyField && qtyField.length > 0 ){
-                qtyField.toggleClass( 'mpc-faulty', 0 === qtyField.val().length || qtyField.val() < 1 );
-            }
 
             let attValid = true; // variable ok.
             row.find( 'select.mpc-var-att' ).each( ( _, el ) => {
                 const val = $( el ).find( 'option:selected' ).val(); // selected value.
                 attValid = val.length > 0;
-                $( el ).toggleClass( 'mpc-faulty', 0 === val.length );
             } );
 
             return checkBox.is( ':checked' ) && qtyField.val() > 0 && attValid;
+        }
+        applyFaultClass( row, allFaulty ){
+            const checkBox = row.find( 'input[type="checkbox"]' ); // buy checkbox.
+            if( checkBox && checkBox.length > 0 ){
+                checkBox.toggleClass( 'mpc-faulty', allFaulty && ! checkBox.is( ':checked' ) );
+            }
+
+            const qtyField = row.find( '.mpc-product-quantity input[type="number"]' ); // quantity field.
+            if( qtyField && qtyField.length > 0 ){
+                qtyField.toggleClass( 'mpc-faulty', allFaulty && ( 0 === qtyField.val().length || qtyField.val() < 1 ) );
+            }
+
+            row.find( 'select.mpc-var-att' ).each( ( _, el ) => {
+                const val = $( el ).find( 'option:selected' ).val(); // selected value.
+                $( el ).toggleClass( 'mpc-faulty', allFaulty && 0 === val.length );
+            } );
         }
         addNotice( msg, wrap ){
             wrap.find( '.mpc-notice' ).remove();

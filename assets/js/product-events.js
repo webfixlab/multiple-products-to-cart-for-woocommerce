@@ -66,6 +66,9 @@
                     productId: data.product_id,
                 }, data );
             }
+
+            // add variation price html and clear variation button.
+            this.applyVariationPrice( row, data );
         }
         getCurrentVariation( row ){
             const variations = row.find( '.row-variation-data' ).data( 'variation_data' );
@@ -95,6 +98,13 @@
             return 'outofstock' === stockStatus ? 0 : (
                 ! stock || 0 === stock.length ? -1 : parseInt( stock )
             ); // -1 = unlimited, 0 = out of stock.
+        }
+        applyVariationPrice( row, data ){
+            const varPrice = row.find( '.mpc-product-price .mpc-single-price' );
+            const price = data?.variation && data?.variation?.price ? window.mpcExt.getPrice( data.variation.price ) : '';
+            varPrice.find( 'span.total-price' ).text( 'number' === typeof price ? window.mpcExt.setPrice( price ) : '' );
+            varPrice.toggle( 'number' === typeof price );
+            row.attr( 'data-price', price );
         }
 
         navigateRowEvent( e, type ){
@@ -166,7 +176,6 @@
             const clearBtn  = row.find( '.mpc-clear-variations' );
             const colImage  = row.find( '.mpc-product-image .mpcpi-wrap img' );
             const descWrap  = row.find( '.mpc-product-title .mpc-var-desc' );
-            const priceWrap = row.find( '.mpc-product-price .mpc-single-price' );
 
             // clear variation button.
             if( ( ! clearBtn || 0 === clearBtn.length ) && attFilled.length > 0 ){
@@ -190,10 +199,7 @@
             }
 
             // variation price.
-            const price = 'undefined' !== typeof data.variation.price ? window.mpcExt.getPrice( data.variation.price ) : '';
-            priceWrap.find( 'span.total-price' ).text( 'number' === typeof price ? window.mpcExt.setPrice( price ) : '' );
-            priceWrap.toggle( 'number' === typeof price );
-            row.attr( 'data-price', price );
+            this.applyVariationPrice( row, data );
 
             row.find( '.mpc-stock-out' ).remove();
             if( 0 === data.stock ){
