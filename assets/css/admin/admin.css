@@ -11,11 +11,11 @@
 }
 .site-intro .tagline_side{
 	padding: 0 20px;
-    font-size: 13px;
-    color: #676767;
+    font-size: 14px;
+    color: #646464;
 }
 .site-intro .tagline_side:hover{
-	font-size: 16px;
+	color: #000;
 	transition: all .2s ease-in-out;
 }
 .mpc-pro-badge {
@@ -128,7 +128,7 @@
 }
 .mpc-nav a.active{
 	background: #179a69;
-	font-weight: 700;
+	border: none;
 }
 .mpc-nav a.active, .mpc-nav a.active span.dashicons {
 	color: #fff;
@@ -212,8 +212,8 @@ button.mpc-submit.mpc-file-btn{
 }
 .mpcdp_option_description{
 	font-size: 14px;
-	padding: 0;
-	color: #b3b0b0;
+	padding: 0 10px 0 0;
+	color: #646970;
 	transition:all .3s ease-in-out;
 	cursor: default;
 	margin-top: 5px;
@@ -684,7 +684,7 @@ select.mpc-highlighter{
 	left: 45%;
 	-ms-transform: translate(-50%, -50%);
 	transform: translate(-50%, -50%);
-	background-color: #cdcdcd;
+	background-color: #e3e0e0;
 	padding: 50px 30px 20px 30px;
 	color: #1d2327;
 	width: 500px;
@@ -706,43 +706,40 @@ select.mpc-highlighter{
 	cursor: pointer;
 	color: #000;
 }
-.mpc-focus {
-	font-size: 17px;
+#mpcpop .mpc-pro-tag{
+	font-weight: 600;
+	margin-bottom: 10px;
+}
+#mpcpop .mpc-focus {
+	font-size: 20px;
 	line-height: 25px;
 }
-.mpc-focus span{
-	font-weight: 500;
-	color: #2171b1;
+#mpcpop .mpc-focus span{
+	font-weight: 600;
+	color: #c41c00;
 }
-a.mpc-get-pro {
+#mpcpop a.mpc-get-pro {
 	color: #000000;
-	font-size: 16px;
+	font-size: 15px;
 	font-weight: 500;
 	float: right;
-	margin-top: 15px;
 }
-.mpc-focus a:hover {
+#mpcpop .mpc-focus a:hover {
 	background-color: #1169b1;
 	cursor: pointer;
 }
-.mpcex-features {
-	font-size: 16px;
+.mpcex-features p{
+	font-size: 14px;
 	color: #646464;
 }
-.mpcex-features a {
+.mpcex-features p:hover{
+	color: #000;
+	font-size: 15px;
+	transition: all .2s ease-in-out;
+}
+.mpcex-features p a {
     display: block;
     margin-top: 10px;
-}
-.mpcex-features h4 {
-	margin-bottom: 5px;
-	font-weight: normal;
-}
-.mpcex-features ul {
-	margin: 0;
-}
-.mpcex-features ul li {
-	font-size: 14px;
-	line-height: 1.4;
 }
 a .mpcasc-reset .button-secondary{
 	color: #fff;

@@ -212,7 +212,7 @@ if ( ! class_exists( 'MPC_Product_Data' ) ) {
 			$image_id = get_post_meta( $variation_id, '_thumbnail_id', true );
 			if ( ! empty( $image_id ) ) {
 				$data['image'] = array(
-					'thumb' => wp_get_attachment_image_src( $image_id, 'thumbnail' )[0],
+					'thumb' => wp_get_attachment_image_src( $image_id, 'medium' )[0],
 					'full'  => wp_get_attachment_image_src( $image_id, 'large' )[0],
 				);
 			}
