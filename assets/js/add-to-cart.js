@@ -63,13 +63,16 @@
             const checkBox = row.find( 'input[type="checkbox"]' ); // buy checkbox.
             const qtyField = row.find( '.mpc-product-quantity input[type="number"]' ); // quantity field.
 
+            const chkFault = checkBox.length > 0 && ! checkBox.is( ':checked' );
+            const qtyFault = qtyField.length > 0 && qtyField.val() < 1;
+
             let attValid = true; // variable ok.
             row.find( 'select.mpc-var-att' ).each( ( _, el ) => {
                 const val = $( el ).find( 'option:selected' ).val(); // selected value.
-                attValid = val.length > 0;
+                attValid = 0 === val.length;
             } );
 
-            return checkBox.is( ':checked' ) && qtyField.val() > 0 && attValid;
+            return chkFault || qtyFault || ! attValid ? false : true;
         }
         applyFaultClass( row, allFaulty ){
             const checkBox = row.find( 'input[type="checkbox"]' ); // buy checkbox.
