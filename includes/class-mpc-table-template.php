@@ -357,7 +357,7 @@ if ( ! class_exists( 'MPC_Table_Template' ) ) {
 			?>
 			<div
 				class="row-variation-data"
-				data-variation_data="<?php echo wc_esc_json( wp_json_encode( MPC_Product_Data::get_available_variations( $product, self::$data['settings'] ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>"></div>
+				data-variation_data="<?php echo wc_esc_json( wp_json_encode( MPC_Product_Data::get_available_variations( $product, self::$data ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>"></div>
 			<?php
 			$default_atts = $product->get_default_attributes();
 

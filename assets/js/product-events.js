@@ -165,7 +165,7 @@
             return data;
         }
         applyRowVariation( row, data ){
-            if( 'undefined' === typeof data.variation ){
+            if( 'undefined' === typeof data.variation || $.isEmptyObject( data.variation ) ){
                 return;
             }
 

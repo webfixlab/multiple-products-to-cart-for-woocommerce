@@ -164,16 +164,19 @@ if ( ! class_exists( 'MPC_Product_Data' ) ) {
 		 * Get available product variations data
 		 *
 		 * @param object $product Product object.
-		 * @param array  $options Settings options.
+		 * @param array  $data    Frontend data.
 		 * @return array
 		 */
-		public static function get_available_variations( $product, $options ) {
+		public static function get_available_variations( $product, $data ) {
 			$variation_ids = $product->get_children();
 			if ( empty( $variation_ids ) ) {
 				return array();
 			}
 
-			$options['type'] = $product->get_type();
+			$options = array_merge( $data['settings'], array( 'type' => $product->get_type() ) );
+
+			// temp product image hierarchy.
+			$options[ 'image' ] = self::get_product_image( $product->get_id(), $data );
 
 			$available_variations = array();
 			foreach ( $variation_ids as $variation_id ) {
@@ -184,6 +187,29 @@ if ( ! class_exists( 'MPC_Product_Data' ) ) {
 			}
 
 			return $available_variations;
+		}
+
+		/**
+		 * Get product image urls
+		 *
+		 * @param int   $product_id Product object.
+		 * @param array $data       Frontend data.
+		 * @return array{full: string, thumb: string}
+		 */
+		private static function get_product_image( $product_id, $data ){
+			$image_id = get_post_meta( $product_id, '_thumbnail_id', true );
+			if( ! empty( $image_id ) ){
+				$image = array(
+					'thumb' => wp_get_attachment_image_src( $image_id, 'medium' )[0],
+					'full'  => wp_get_attachment_image_src( $image_id, 'large' )[0],
+				);
+			}
+
+			// fall back to default wc placeholder images.
+			$image['thumb'] = empty( $image['thumb'] ) ? $data['image']['thumb'] : $image['thumb'];
+			$image['full']  = empty( $image['full'] ) ? $data['image']['full'] : $image['full'];
+
+			return $image;
 		}
 
 		/**
@@ -209,13 +235,8 @@ if ( ! class_exists( 'MPC_Product_Data' ) ) {
 				'stock'        => empty( $stock ) ? '' : $stock,
 			);
 
-			$image_id = get_post_meta( $variation_id, '_thumbnail_id', true );
-			if ( ! empty( $image_id ) ) {
-				$data['image'] = array(
-					'thumb' => wp_get_attachment_image_src( $image_id, 'medium' )[0],
-					'full'  => wp_get_attachment_image_src( $image_id, 'large' )[0],
-				);
-			}
+			// get variation images.
+			$data[ 'image' ] = self::get_product_image( $variation_id, $options );
 
 			if ( empty( $options['desc'] ) || 'on' === $options['desc'] ) {
 				$desc = $variation->get_description();
