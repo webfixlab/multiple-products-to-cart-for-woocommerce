@@ -69,7 +69,7 @@
             let attValid = true; // variable ok.
             row.find( 'select.mpc-var-att' ).each( ( _, el ) => {
                 const val = $( el ).find( 'option:selected' ).val(); // selected value.
-                attValid = 0 === val.length;
+                attValid  = attValid && 0 !== val.length;
             } );
 
             return chkFault || qtyFault || ! attValid ? false : true;
