@@ -129,6 +129,9 @@ table.mpc-wrap tbody tr:nth-child(2n+1).cart_item td {
 table.mpc-wrap tbody tr td:last-child, table.mpc-wrap thead tr th:last-child {
 	text-align: right;
 }
+table.mpc-wrap tbody tr td:first-child, table.mpc-wrap thead tr th:first-child {
+	text-align: left;
+}
 #content table.mpc-wrap tbody tr:last-child td, #main-content table.mpc-wrap tbody tr:last-child td, #brx-cotnent table.mpc-wrap tbody tr:last-child td, .entry-content table.mpc-wrap tbody tr:last-child td {
 	border-bottom: 1px solid #e3e3e3;
 }

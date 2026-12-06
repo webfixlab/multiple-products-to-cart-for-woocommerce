@@ -54,7 +54,9 @@
             data.qty     = qtyField && qtyField.length > 0 && qtyField.val().length > 0 ? parseInt( qtyField.val() ) : 1;
             data.checked = checkBox && checkBox.length > 0 ? checkBox.is( ':checked' ) : true;
 
-            data.price = data.variation && 'undefined' !== typeof data.variation.price ? window.mpcExt.getPrice( data.variation.price ) : ( 'undefined' !== typeof price ? window.mpcExt.getPrice( price ) : 0 );
+            data.price = -1 !== data.type.indexOf( 'variable' ) ? data?.variation?.price : price;
+            data.price = 'undefined' === typeof data.price || 0 === data.price.length ? 0 : window.mpcExt.getPrice( data.price );
+
             data.stock = data.variation && 'undefined' !== typeof data.variation.stock_status ? this.sanitizeStock( data.variation.stock, data.variation.stock_status ) : this.sanitizeStock( row.attr( 'stock' ), row.attr( 'stock_status' ) );
 
             data.checked = 0 === data.stock || '0' === data.price || 0 === data.price.length ? false : data.checked;
@@ -244,6 +246,7 @@
             if( checkBox && checkBox.length > 0 ){
                 checkBox.prop( 'disabled', false );
                 checkBox.prop( 'checked', false );
+                data.checked   = false;
             }
 
             attOptions.each( ( _, el ) => $( el ).val( '' ) );
@@ -253,7 +256,6 @@
 
             row.find( '.mpc-stock-out' ).remove();
 
-            data.checked   = false;
             data.variation = {};
             data.price     = 0;
             data.stock     = '';
