@@ -205,7 +205,7 @@
 
             row.find( '.mpc-stock-out' ).remove();
             if( 0 === data.stock ){
-                row.find( 'td.mpc-product-variation' ).prepend( `<span class="mpc-stock-out">${mpc_frontend.stock_out}</span>` );
+                row.find( '.mpc-product-variation' ).prepend( `<span class="mpc-stock-out">${mpc_frontend.stock_out}</span>` );
             }
         }
         applyCheckChange( elm, data ){
@@ -236,7 +236,7 @@
             const row        = elm.closest( 'tr.cart_item' );
             const qtyField   = row.find( '.mpc-product-quantity input[type="number"]' );
             const checkBox   = row.find( '.mpc-product-buy input[type="checkbox"]' );
-            const attOptions = row.find( 'td.mpc-product-variation select' );
+            const attOptions = row.find( '.mpc-product-variation select' );
             const priceWrap  = row.find( '.mpc-product-price .mpc-single-price' );
 
             if( qtyField && qtyField.length > 0 ){

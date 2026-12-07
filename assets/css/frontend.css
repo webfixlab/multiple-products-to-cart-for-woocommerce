@@ -151,10 +151,6 @@ table.mpc-wrap thead tr th:first-child, .mpc-fixed-header table thead tr th:firs
 table.mpc-wrap thead tr th:last-child, .mpc-fixed-header table thead tr th:last-child{
 	border-top-right-radius: 4px;
 }
-table.mpc-wrap tbody tr td.mpc-product-name > a {
-	text-decoration: none !important;
-	font-weight: bold;
-}
 table.mpc-wrap tbody tr:nth-child(2n) td .qty {
 	background: #fff;
 }
