@@ -451,7 +451,7 @@ if ( ! class_exists( 'MPC_Table_Template' ) ) {
 			}
 
 			$stock = 'instock' === $product->get_stock_status() ? $product->get_stock_quantity() : '';
-			$stock = $product->is_sold_individually() ? 0 : $stock;
+			$stock = $product->is_sold_individually() ? 1 : $stock;
 
 			$quantity = self::$data['settings']['qty'] ?? '';
 			$quantity = empty( $quantity ) ? 0 : (int) $quantity;

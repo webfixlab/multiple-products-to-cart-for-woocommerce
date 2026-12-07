@@ -824,7 +824,7 @@ if ( ! class_exists( 'MPC_Core_Data' ) ) {
 							'key'          => 'skip_products',
 							'type'         => 'selectbox',
 							'label'        => __( 'Skip Products', 'multiple-products-to-cart-for-woocommerce' ),
-							'desc'         => __( 'Choose which products should be skipped by default when the product table initially loads.', 'multiple-products-to-cart-for-woocommerce' ),
+							'desc'         => __( 'Manually remove specific products from the table. Note: it does not work on manually added product IDs from "Add product" option above.', 'multiple-products-to-cart-for-woocommerce' ),
 							'content_type' => 'product',
 							'multiple'     => true,
 						),
