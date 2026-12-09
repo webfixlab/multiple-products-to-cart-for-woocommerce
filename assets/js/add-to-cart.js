@@ -12,6 +12,10 @@
 			$( document ).ready( () => this.initEvents() );
 		}
 		initEvents(){
+            window.mpcHooks.addFilter( 'mpc_row_filter', ( row ) => this.isValidRow( row ) );
+            window.mpcHooks.addAction( 'mpc_validation_notice', ( isValid, wrap ) => this.addValidationNotice( isValid, wrap ) );
+            window.mpcHooks.addAction( 'mpc_error_row_marker', ( row, invalidTable ) => this.errorRowMarker( row, invalidTable ) );
+
             window.mpcHooks.addAction( 'mpc_add_to_cart', ( cartData, wrap ) => this.addToCart( cartData, wrap ) );
             window.mpcHooks.addAction( 'mpc_update_wc_mini_cart', ( response ) => this.updateWCMiniCart( response ) );
 
@@ -43,22 +47,18 @@
             // actually, mark everything.
             let isValid = false;
             wrap.find( 'tbody tr.cart_item' ).each( ( _, el ) => {
-                const rowValid = this.hasValidRow( $( el ) ); // to retain false priority.
-                isValid = isValid || rowValid; // to retain false priority.
+                isValid = isValid || window.mpcHooks.applyFilters( 'mpc_row_filter', $( el ) );
             } );
 
-            // add notice.
-            if( ! isValid ){
-                this.addNotice( `<p class="woocommerce-error">${ mpc_frontend.cart_error }</p>`, wrap );
-                $( 'html, body' ).animate( { scrollTop: wrap.offset().top - 60 }, 'slow' );
-                setTimeout( () => wrap.find( '.woo-notices' ).remove(), 5000 );
-            }
+            window.mpcHooks.doAction( 'mpc_validation_notice', isValid, wrap );
             
-            wrap.find( 'tbody tr.cart_item' ).each( ( _, el ) => this.applyFaultClass( $( el ), false === isValid ) );
+            wrap.find( 'tbody tr.cart_item' ).each( ( _, el ) => {
+                window.mpcHooks.doAction( 'mpc_error_row_marker', $( el ), false === isValid );
+            } );
             
             return isValid;
         }
-        hasValidRow( row ){
+        isValidRow( row ){
             // follow hierarchy.
             const checkBox = row.find( 'input[type="checkbox"]' ); // buy checkbox.
             const qtyField = row.find( '.mpc-product-quantity input[type="number"]' ); // quantity field.
@@ -74,20 +74,29 @@
 
             return chkFault || qtyFault || ! attValid ? false : true;
         }
-        applyFaultClass( row, allFaulty ){
+        addValidationNotice( isValid, wrap ){
+            if( isValid ){
+                return;
+            }
+
+            this.addNotice( `<p class="woocommerce-error">${ mpc_frontend.cart_error }</p>`, wrap );
+            $( 'html, body' ).animate( { scrollTop: wrap.offset().top - 60 }, 'slow' );
+            setTimeout( () => wrap.find( '.woo-notices' ).remove(), 5000 );
+        }
+        errorRowMarker( row, invalidTable ){
             const checkBox = row.find( 'input[type="checkbox"]' ); // buy checkbox.
             if( checkBox && checkBox.length > 0 ){
-                checkBox.toggleClass( 'mpc-faulty', allFaulty && ! checkBox.is( ':checked' ) );
+                checkBox.toggleClass( 'mpc-faulty', invalidTable && ! checkBox.is( ':checked' ) );
             }
 
             const qtyField = row.find( '.mpc-product-quantity input[type="number"]' ); // quantity field.
             if( qtyField && qtyField.length > 0 ){
-                qtyField.toggleClass( 'mpc-faulty', allFaulty && ( 0 === qtyField.val().length || qtyField.val() < 1 ) );
+                qtyField.toggleClass( 'mpc-faulty', invalidTable && ( 0 === qtyField.val().length || qtyField.val() < 1 ) );
             }
 
             row.find( 'select.mpc-var-att' ).each( ( _, el ) => {
                 const val = $( el ).find( 'option:selected' ).val(); // selected value.
-                $( el ).toggleClass( 'mpc-faulty', allFaulty && 0 === val.length );
+                $( el ).toggleClass( 'mpc-faulty', invalidTable && 0 === val.length );
             } );
         }
         addNotice( msg, wrap ){
