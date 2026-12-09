@@ -7,7 +7,7 @@
  * Author URI:           https://webfixlab.com/
  * Version:              9.1.1
  * Requires at least:    4.9
- * Tested up to:         7.1.5
+ * Tested up to:         7.2
  * Requires PHP:         7.0
  * Tags:                 product table, woocommerce product table,wc product table,products table,woocommerce table
  * Requires Plugins:     woocommerce
