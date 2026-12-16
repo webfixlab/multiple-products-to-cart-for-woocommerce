@@ -155,7 +155,7 @@ if ( ! class_exists( 'MPC_Asset_Loader' ) ) {
 			$cart_btn  = ! empty( $btn_color ) ? 'color: ' . esc_html( $btn_color ) . ';' : '';
 			$cart_btn .= ! empty( $btn_background ) ? 'background: ' . esc_html( $btn_background ) . ';' : '';
 			if ( ! empty( $cart_btn ) ) {
-				$css .= ".mpc-button input.mpc-add-to-cart.wc-forward, button.mpce-single-add, span.mpc-fixed-cart{{$cart_btn}}";
+				$css .= ".mpc-button input.mpc-add-to-cart.wc-forward, .mpce-single-add, span.mpc-fixed-cart{{$cart_btn}}";
 			}
 
 			if ( ! empty( $title_color ) ) {
