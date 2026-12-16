@@ -3,142 +3,128 @@ Contributors: aikya, smshahriar, webfixlab
 Tags: product table, woocommerce product table, wc product table, products table, woocommerce table
 Requires at least: 4.9
 Tested up to: 7.2
-Stable tag: 9.1.1
+Stable tag: 9.1.2
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A truly lightweight, EASY to use and super FAST WooCommerce product table solution to add multiple products to cart at once.
+Turn any page to bulk order form and help customers add multiple products to the cart in one click. Fast, reliable and high converting.
 
 == Description ==
 
-Quickest way to create custom product sections on any WooCommerce store. Create new table shortcode and paste it on the page.
+Most stores aren't designed to handle fast, one-page bulk ordering by default. This creates friction for wholesale buyers, restaurant customers or any user buying multiple items at once.
 
-Lightweight and optimized to handle **heavy WooCommerce stores** even if you have 200,000 products across 2,000 product categories. You get **great mobile view**, wide range of themes support and can upgrade with our [Premium](https://webfixlab.com/plugins/multiple-products-to-cart-woocommerce-product-table/) extension with amazing features.
-
-A truly simple yet powerful plugin without any unnecessary features, no huss fuss or no low page speed score!
+**Multiple Products to Cart** transforms any page into fast, one-page ordering machine. Built for speed and optimized to handle massive catalogs **200,000+ products across 2000+ categories** without bloating or hurting your page speed score. Whether on desktop or mobile, customers get fast and effortless shopping experience everytime they order products.
 
 [Bug Report](https://wordpress.org/support/plugin/multiple-products-to-cart-for-woocommerce/) | [Get PRO](https://webfixlab.com/plugins/multiple-products-to-cart-woocommerce-product-table/)
 
-**FEATURES**
+= Why store owner loves it =
 
-* Supports simple and variable products
-* Supports all currency formats
-* Option for different columns on different tables
-* Auto select product checkbox when product quantity increases
-* Pre-selected products on the table
-* AJAX and form submit add to cart methods
-* In-table variation attributes
-* **Out-of-stock variation** - shows out of stock text and auto disables input fields
-* Correct variation attribute order
-* Auto select **default attribute value**
-* **Available variations** - auto removes unavailable options
-* Table filter by date, title and price
-* Add to cart confirmation message when quantity or checkbox fields is missing
-* Auto outline incorrect input fields on add to cart error
-* Works on **multisite**
-* On-scroll sticky table header on the top and total price on the bottom
-* Column name change options page
-* **Default table quantity** option
-* Add to cart redirect: on add to cart form submit, redirect to this page
-* **Table options** - custom products, categories, types and columns
-* Third-party price customization
-* Custom themes support like Avada, Astra, Bricks, Divi and plugins like YITH WooCommerce Dynamic Pricing & Discounts
-* **Multilingual** plugins support like WPML, PolyLang
-* **Translation ready**: you can translate the plugin using Loco Translate, TranslatePress plugins
-* Translated in - French, Italian, Spanish, Portuguese, German, Norwegian, Dutch, Polish, Russian, Chinese
-* Truly lightweight and extremely fast, almost no impact on page speed
-* [See all features](https://webfixlab.com/plugins/multiple-products-to-cart-woocommerce-product-table/)
+- **Increase Average Order:** When buying multiple items, customers usually buy more per order.
+- **Built for Mobile Shoppers:** On phones, table transforms into sleek product cards. No zoom or side scrolling necessary.
+- **Versetile use:** Remove product image to create compact table or increase it's size to make it more spacious.
+- **Clean and Complete Catelogs:** Stores where customers buy only in bulk like **Wholesale** and B2B portals, **Restaurants**, Cafes and Takeaways, **Auto parts, Hardware and Electronics**, **Music**, Books and Digital Downloads.
+- **Shopper-Friendly:** Automatically disables quantity when Out-of-Stock variation 
+- **Create Custom Product Groups:** Select any products, categories and types or products into a custom group of products.
+
+= Key Features =
+
+- **One-click Bulk Add to Cart:** Check off products, set quantities, change variations and just click the add to cart once.
+- **Intelligent Add to Cart Validation:** Automatically disable quantity when variation is out of stock.
+- **Sticky Table Header and Total Bar:** For large tables, it can become confusing to navigate which is what. Same thing happens to total price. Sticky bars are crucial here.
+- **Smart Variation Selection:** Change variations like size and color inside the table. **Out of stock** text added for sold out variations and filter **Available Variations**. Everything is validated inside the table so users never get **cart errors**.
+- **Flexible table controls:** Set columns for each table. **Rename columns**. Redirect customers to the cart after add to cart.
+- **Theme, Pricing and Translation Ready:** Compatible with popular themes like Avada, Astra, Bricks, Divi, Elementor and block themes. Supports all currency and price formats and third-party discount plugins like *YITH WooCommerce Dynamic Pricing and Discounts*. Ready for WPML, Polylang, Loco Translate and TranslatePress, pre-translated into **10 languages** (French, Italian, Spanish, Portuguese, German, Norwegian, Dutch, Polish, Russian and Chinese).
+
+= Supercharge your store with Pro =
+
+Ready to take the next step and turn your bulk order pages into an even more premium shopping experience? Get your **Pro** to unlock:
+
+- **Clean Multi-Column Grid Layout:** Merge title, price, SKU, Category columns into a sleek grid cell so your table is less crowded. 
+- **Category Sections:** Organize long catelogs into separate cagegory sections.
+- **Individual Variation Rows:** This lets customers buy all the variations of a product at once.
+- **AJAX Search and Filters:** Let customers find the exact product or select the category and tag.
+- **Quick Checkout Cart Section:** Show a live, interactive cart section right next to the table so customers can get to the checkout page directly without leaving the page.
+- **More Product Columns and Galleries:** Display SKU, Stock status, Category, Tag and Ratings columns and complete product galleries on image popup.
+- **Subscriptions and Grouped Products:** Full support for Grouped and Subscription items.
+- **One-Click Quantity Buttons:** Makes it very easy to change quantity from mobile.
+- **Import/Export and Priority Support:** One-Click import/export makes the transition from one site to the next in seconds.
+- [See all features](https://webfixlab.com/plugins/multiple-products-to-cart-woocommerce-product-table/)
 
 **SEE THE DEMO**
 
 https://www.youtube.com/watch?v=bZr8LOo2-q0
 
-**PRO FEATURES**
+= 3rd Party Plugin Support =
 
-* New! **Variations as Product Rows** feature added.
-* **Grouped and Subscription** product types support
-* Category, Tag, SKU, Stock and Rating columns
-* **AJAX search box with SKU search**
-* Extra table filters: **category** and tag
-* Extend product image with **image gallery**
-* Add to cart button for each product
-* **Section by category** - create dynamic sections by each product categories
-* Quick checkout - displays a cart section right next to the table
-* **Import, export** settings and tables
-* Product quantity selector buttons to the table
-* Redirect to custom page after add to cart
-* Multilingual plugin support with 10 new languages
-* Support for **WooCommerce All Products for Subscriptions**
-* Rocket speed 24/7 support
-* [See all PRO features](https://webfixlab.com/plugins/multiple-products-to-cart-woocommerce-product-table/)
-
-**3rd Party Plugin Support**
-
-* [WooCommerce Subscriptions](https://woocommerce.com/products/woocommerce-subscriptions/)
-
-**HOW TO**
-You can create the product table shortcode from Multiple Products > Add Product Table. Example: `[woo-multi-cart table="1"]`
-
-== Installation ==
-
-1. Upload the plugin folder "multiple-products-to-cart-for-woocommerce" to the `/wp-content/plugins/` directory, or install the plugin through the WordPress plugins screen directly.
-2. Activate the plugin through the 'Plugins' screen in WordPress
-3. In the left menu bar of the dashboard **Multiple Products > Settings**
+- [WooCommerce Subscriptions](https://woocommerce.com/products/woocommerce-subscriptions/)
 
 == Frequently Asked Questions ==
 
-= Does it support multisite? =
+= Will this slow down my store if I have thousands of products? =
 
-Yes.
+Not at all. The plugin is built to stay fast even on stores running 200,000+ products. 
 
-= How can I add a product table in pages? =
+= How does it look on smartphones? =
 
-You can add new product table using the shortcode generator. Simply go to **Multiple Products > Add Product Table**
+Great, as the plugin automatically switches to card layout so customers can browse the products effortlessly.
 
-= Where is the settings? =
+= Can customers pick product variations inside the table? =
 
-In the left menu bar of the dashboard **Multiple Products > Settings**
+Yes. Complete variation support is included inside the table along with validations.
 
-= How can I modify the product table? =
+= What happens when a customer type quantity but forgets to check the box? =
 
-The WooCommerce product table template can be overridden by copying it to `yourtheme/templates/listing-list.php`.
+It's automatically handled. As soon as a shopper increases product quantity, the checkbox ticks itself instantly.
 
-= Will it work on any theme or page builder? =
+= Does it work on page builder? =
 
-Yes, it will work fine on any standard theme or page builder like Gutenberg, Elementor, DIVI, WPBakery Composer etc.
+Yes. Because it uses standard shortcodes and works seamlessly with Astra, Avada, Bricks, Divi, Elementor, GeneratePress, Kadence, Storefront and modern WordPress Block Themes.
 
 = Where can I get PRO support? =
 
-Most of our PRO customer’s problem solved within 24 hours of their first contact. Please [contact here](https://webfixlab.com/plugins/multiple-products-to-cart-woocommerce-product-table/) if you are a PRO customer.
+Most of our PRO customer’s problem solved within 24 hours of their first contact. Please [contact here](https://webfixlab.com/contact/) if you are a PRO customer.
 
 = Do you support customizations? =
 
 Yes, just send your [request here](https://webfixlab.com/contact/).
 
+== Installation ==
+
+1. In your WordPress dashboard, go to **PLugins > Add New** page and search for **Multiple Products to Cart for WooCommerce** (or upload the plugin ZIP file).
+2. Click "Install Now" and then "Activate".
+3. Open **Multiple Products** from admin menu and go to **Add New**.
+4. Choose products, set categories if you and pick your columns.
+5. Click "Save" and copy the generated shortcode and paste it on any page, post, page builder. Shortcode example: `[woo-multi-cart table="1"]`
+
 == Screenshots ==
 
-1. Available variations with Out-of-stock text
-2. Cart confirmation message
-3. Add to cart error notice with marked invalid fields
-4. Mobile views
-5. AJAX search box with searched SKU and category filter (PRO)
-6. Groupd product with it's children (PRO)
-7. Variations as product rows (PRO)
-8. Quick checkout section for the table (PRO)
-9. Admin settings
+1. One-Click Bulk Order: Pick variations, quantities and check multiple items.
+2. Mobile-Focused Card Layout: No more side scrolling.
+3. Category Sections (Pro): clean, custom-ordered for restaurant menus and more.
+4. Multi-Column Grid Cells (Pro): Combine title, SKU, rating into grid blocks.
+5. Variations in Separate Rows (Pro): Bulk buy multiple variations ultra-fast.
+6. Instant AJAX Search & Quick Checkout (Pro): Find and complete order in-page.
+7. 2-min Table Builder: Quickest way to create bulk order form.
 
 == Changelog ==
 
-= 9.1.1 2026-09-30 =
+= 9.1.2 2026-12-17 =
 
 **Multiple Products to Cart for WooCommerce**
 
-* Fix - Price and currency formatting issues on the table.
+* Update - Redesigned new mobile menu.
+* Update - Admin sticky navigation bar.
+* Update - Product image size and size limit increased.
+* Update - Column sorting new code module added.
+* Update - Empty variation image fallback to parent image added.
 
-= 5.1.1 2026-09-30 =
+= 5.1.2 2026-12-17 =
 
 **Multiple Products to Cart for WooCommerce PRO**
 
-* Update - Removed WooCommerce all products for subscriptions support since it's retired.
-* Fix - Price and currency formatting issue on quick checkbout section.
+* Update - Column grids new feature added.
+* Update - Variation description length limit added.
+* Fix - Missing quantity limit added.
+* Fix - Cart section quantity limit not working fixed.
+* Update - Category section title design updated.
