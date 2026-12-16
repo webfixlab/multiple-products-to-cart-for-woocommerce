@@ -483,11 +483,6 @@ if ( ! class_exists( 'MPC_Table_Template' ) ) {
 				return;
 			}
 
-			$no_check = isset( self::$data['settings']['checkbox'] ) && 'on' !== self::$data['settings']['checkbox'];
-			if( $no_check ){
-				return;
-			}
-
 			if( 'variable' === $product->get_type() && empty( $product->get_variation_attributes() ) ){
 				return;
 			}

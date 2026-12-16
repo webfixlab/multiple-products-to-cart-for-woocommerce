@@ -611,12 +611,6 @@ span.mpc-blank {
 	table.mpc-wrap img{
 		border: none;
 	}
-	table.mpc-wrap tbody tr .mpc-product-buy {
-		position: absolute;
-		right: 0;
-		bottom: 0;
-		padding: 0 15px 11px 0;
-	}
 	.wfl-sale{
 		font-size: 15px;
 	}
