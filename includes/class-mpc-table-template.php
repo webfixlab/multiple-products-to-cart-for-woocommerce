@@ -225,12 +225,12 @@ if ( ! class_exists( 'MPC_Table_Template' ) ) {
 			self::setup_frontend_data();
 
 			$image_id = $product->get_image_id();
-			$thumb    = empty( $image_id ) ? self::$data['image']['thumb'] : wp_get_attachment_image_url( $image_id, 'thumbnail' );
+			$thumb    = empty( $image_id ) ? self::$data['image']['thumb'] : wp_get_attachment_image_url( $image_id, 'medium' );
 			$full     = empty( $image_id ) ? self::$data['image']['full'] : wp_get_attachment_image_url( $image_id, 'large' );
 			?>
 			<div class="mpcpi-wrap">
 				<?php self::display_on_sale( $product ); ?>
-				<img src="<?php echo esc_url( $thumb ); ?>" class="mpc-product-image attachment-<?php echo esc_attr( $thumb ); ?> size-<?php echo esc_attr( $thumb ); ?>" alt="" data-fullimage="<?php echo esc_url( $full ); ?>">
+				<img src="<?php echo esc_url( $thumb ); ?>" class="attachment-<?php echo esc_attr( $thumb ); ?> size-<?php echo esc_attr( $thumb ); ?>" alt="" data-fullimage="<?php echo esc_url( $full ); ?>">
 			</div>
 			<?php do_action( 'init_mpc_gallery', $product ); ?>
 			<?php
@@ -357,7 +357,7 @@ if ( ! class_exists( 'MPC_Table_Template' ) ) {
 			?>
 			<div
 				class="row-variation-data"
-				data-variation_data="<?php echo wc_esc_json( wp_json_encode( MPC_Product_Data::get_available_variations( $product, self::$data['settings'] ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>"></div>
+				data-variation_data="<?php echo wc_esc_json( wp_json_encode( MPC_Product_Data::get_available_variations( $product, self::$data ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>"></div>
 			<?php
 			$default_atts = $product->get_default_attributes();
 
@@ -451,7 +451,7 @@ if ( ! class_exists( 'MPC_Table_Template' ) ) {
 			}
 
 			$stock = 'instock' === $product->get_stock_status() ? $product->get_stock_quantity() : '';
-			$stock = $product->is_sold_individually() ? 0 : $stock;
+			$stock = $product->is_sold_individually() ? 1 : $stock;
 
 			$quantity = self::$data['settings']['qty'] ?? '';
 			$quantity = empty( $quantity ) ? 0 : (int) $quantity;
@@ -480,11 +480,6 @@ if ( ! class_exists( 'MPC_Table_Template' ) ) {
 
 			// skip for grouped product.
 			if ( 'grouped' === $product->get_type() ) {
-				return;
-			}
-
-			$no_check = isset( self::$data['settings']['checkbox'] ) && 'on' !== self::$data['settings']['checkbox'];
-			if( $no_check ){
 				return;
 			}
 

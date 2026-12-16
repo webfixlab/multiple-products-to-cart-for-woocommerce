@@ -35,7 +35,7 @@ if ( ! class_exists( 'MPC_Front_Data' ) ) {
 				),
 				'columns'  => self::get_table_columns( $atts, $data ),
 				'image'    => array(
-					'thumb' => wc_placeholder_img_src(),
+					'thumb' => wc_placeholder_img_src( 'medium' ),
 					'full'  => wc_placeholder_img_src( 'full' ),
 				),
 				'labels'   => array(

@@ -123,6 +123,8 @@ if ( ! class_exists( 'MPC_Admin_Save_Settings' ) ) {
 			$shortcode = self::get_shortcode_string( $form_data );
 			// update_post_meta( $table_id, 'table_id', $table_id );
 			update_post_meta( $table_id, 'shortcode', "[woo-multi-cart {$shortcode}]" );
+
+			do_action( 'mpc_admin_table_created', $table_id );
 		}
 
 		/**
@@ -149,6 +151,8 @@ if ( ! class_exists( 'MPC_Admin_Save_Settings' ) ) {
 				'status' => 'deleted',
 				'msg'    => __( 'Shortcode deleted.', 'multiple-products-to-cart-for-woocommerce' ),
 			);
+
+			do_action( 'mpc_admin_table_deleted', $table_id );
 
 			return $table_id;
 		}
@@ -244,12 +248,14 @@ if ( ! class_exists( 'MPC_Admin_Save_Settings' ) ) {
 			if ( ! isset( $_POST['mpc_col_sort'] ) || ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['mpc_col_sort'] ) ), 'mpc_col_sort_save' ) ) {
 				return;
 			}
-
-			if ( ! isset( $_POST['wmc_sorted_columns'] ) || empty( $_POST['wmc_sorted_columns'] ) ) {
-				return;
+			
+			if ( isset( $_POST['wmc_sorted_columns'] ) && ! empty( $_POST['wmc_sorted_columns'] ) ) {
+				$columns = sanitize_text_field( wp_unslash( $_POST['wmc_sorted_columns'] ) );
+				$columns = empty( $columns ) ? array() : explode( ',', str_replace( ' ', '', $columns ) );
+				update_option( 'wmc_sorted_columns', $columns );
 			}
 
-			update_option( 'wmc_sorted_columns', sanitize_text_field( wp_unslash( $_POST['wmc_sorted_columns'] ) ) );
+			do_action( 'mpc_global_columns_saved' );
 
 			self::$notice = array(
 				'status' => 'success',

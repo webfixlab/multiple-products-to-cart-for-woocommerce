@@ -54,7 +54,9 @@
             data.qty     = qtyField && qtyField.length > 0 && qtyField.val().length > 0 ? parseInt( qtyField.val() ) : 1;
             data.checked = checkBox && checkBox.length > 0 ? checkBox.is( ':checked' ) : true;
 
-            data.price = data.variation && 'undefined' !== typeof data.variation.price ? window.mpcExt.getPrice( data.variation.price ) : ( 'undefined' !== typeof price ? window.mpcExt.getPrice( price ) : 0 );
+            data.price = -1 !== data.type.indexOf( 'variable' ) ? data?.variation?.price : price;
+            data.price = 'undefined' === typeof data.price || 0 === data.price.length ? 0 : window.mpcExt.getPrice( data.price );
+
             data.stock = data.variation && 'undefined' !== typeof data.variation.stock_status ? this.sanitizeStock( data.variation.stock, data.variation.stock_status ) : this.sanitizeStock( row.attr( 'stock' ), row.attr( 'stock_status' ) );
 
             data.checked = 0 === data.stock || '0' === data.price || 0 === data.price.length ? false : data.checked;
@@ -66,6 +68,9 @@
                     productId: data.product_id,
                 }, data );
             }
+
+            // add variation price html and clear variation button.
+            this.applyVariationPrice( row, data );
         }
         getCurrentVariation( row ){
             const variations = row.find( '.row-variation-data' ).data( 'variation_data' );
@@ -95,6 +100,13 @@
             return 'outofstock' === stockStatus ? 0 : (
                 ! stock || 0 === stock.length ? -1 : parseInt( stock )
             ); // -1 = unlimited, 0 = out of stock.
+        }
+        applyVariationPrice( row, data ){
+            const varPrice = row.find( '.mpc-product-price .mpc-single-price' );
+            const price = data?.variation && data?.variation?.price ? window.mpcExt.getPrice( data.variation.price ) : '';
+            varPrice.find( 'span.total-price' ).text( 'number' === typeof price ? window.mpcExt.setPrice( price ) : '' );
+            varPrice.toggle( 'number' === typeof price );
+            row.attr( 'data-price', price );
         }
 
         navigateRowEvent( e, type ){
@@ -155,7 +167,7 @@
             return data;
         }
         applyRowVariation( row, data ){
-            if( 'undefined' === typeof data.variation ){
+            if( 'undefined' === typeof data.variation || $.isEmptyObject( data.variation ) ){
                 return;
             }
 
@@ -166,7 +178,6 @@
             const clearBtn  = row.find( '.mpc-clear-variations' );
             const colImage  = row.find( '.mpc-product-image .mpcpi-wrap img' );
             const descWrap  = row.find( '.mpc-product-title .mpc-var-desc' );
-            const priceWrap = row.find( '.mpc-product-price .mpc-single-price' );
 
             // clear variation button.
             if( ( ! clearBtn || 0 === clearBtn.length ) && attFilled.length > 0 ){
@@ -190,14 +201,11 @@
             }
 
             // variation price.
-            const price = 'undefined' !== typeof data.variation.price ? window.mpcExt.getPrice( data.variation.price ) : '';
-            priceWrap.find( 'span.total-price' ).text( 'number' === typeof price ? window.mpcExt.setPrice( price ) : '' );
-            priceWrap.toggle( 'number' === typeof price );
-            row.attr( 'data-price', price );
+            this.applyVariationPrice( row, data );
 
             row.find( '.mpc-stock-out' ).remove();
             if( 0 === data.stock ){
-                row.find( 'td.mpc-product-variation' ).prepend( `<span class="mpc-stock-out">${mpc_frontend.stock_out}</span>` );
+                row.find( '.mpc-product-variation' ).prepend( `<span class="mpc-stock-out">${mpc_frontend.stock_out}</span>` );
             }
         }
         applyCheckChange( elm, data ){
@@ -228,7 +236,7 @@
             const row        = elm.closest( 'tr.cart_item' );
             const qtyField   = row.find( '.mpc-product-quantity input[type="number"]' );
             const checkBox   = row.find( '.mpc-product-buy input[type="checkbox"]' );
-            const attOptions = row.find( 'td.mpc-product-variation select' );
+            const attOptions = row.find( '.mpc-product-variation select' );
             const priceWrap  = row.find( '.mpc-product-price .mpc-single-price' );
 
             if( qtyField && qtyField.length > 0 ){
@@ -238,6 +246,7 @@
             if( checkBox && checkBox.length > 0 ){
                 checkBox.prop( 'disabled', false );
                 checkBox.prop( 'checked', false );
+                data.checked   = false;
             }
 
             attOptions.each( ( _, el ) => $( el ).val( '' ) );
@@ -247,7 +256,6 @@
 
             row.find( '.mpc-stock-out' ).remove();
 
-            data.checked   = false;
             data.variation = {};
             data.price     = 0;
             data.stock     = '';

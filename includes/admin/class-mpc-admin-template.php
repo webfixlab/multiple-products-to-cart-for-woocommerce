@@ -34,46 +34,72 @@ if ( ! class_exists( 'MPC_Admin_Template' ) ) {
 		}
 
 		/**
-		 * Display nav item
+		 * Display admin settings page navigation
 		 *
-		 * @param array $data Navigation item data.
+		 * @param string $tab Current tab.
+		 * @return void
 		 */
-		public static function navigation_item( $data ) {
+		public static function navigation( $tab ){
 			?>
-			<a href="<?php echo esc_url( $data['url'] ); ?>">
-				<div class="mpcdp_settings_tab_control <?php echo esc_attr( $data['class'] ); ?>" data-tab="<?php echo esc_attr( $data['slug'] ); ?>">
-					<span class="dashicons <?php echo esc_attr( $data['icon'] ); ?>"></span>
-					<span class="label">
-						<?php echo esc_html( $data['tab'] ); ?>
-					</span>
-				</div>
-			</a>
+			<div class="mpc-nav">
+				<?php self::navigation_items( $tab ); ?>
+				<?php self::save_btn( $tab ); ?>
+			</div>
 			<?php
+		}
+
+		/**
+		 * Display menu item
+		 *
+		 * @param string $tab Current tab.
+		 */
+		private static function navigation_items( $tab ) {
+			$nonce = wp_create_nonce( 'mpc_option_tab' );
+
+			foreach ( MPC_Core_Data::navigation_data() as $slug => $nav ) {
+				// add special page slug.
+				$slug__ = 'all-tables' === $slug ? 'mpc-shortcodes' : ( 'new-table' === $slug ? 'mpc-shortcode' : 'mpc-settings' );
+
+				$url = admin_url( "admin.php?page={$slug__}" );
+				$url = 'all-tables' === $slug || 'new-table' === $slug ? $url : "{$url}&tab={$slug}&nonce={$nonce}";
+
+				$class = isset( $nav[ 'class' ] ) ? array( $nav[ 'class' ] ) : array();
+				if( $slug === $tab ){
+					array_push( $class, ( 'active' ) );
+				}
+				?>
+				<a
+					class="<?php echo ! empty( $class ) ? esc_attr( implode( ' ', $class ) ) : ''; ?>"
+					href="<?php echo esc_url( $url ); ?>">
+					<span class="dashicons <?php echo esc_attr( $nav['icon'] ); ?>"></span>
+					<span class="label"><?php echo esc_html( $nav[ 'tab' ] ); ?></span>
+				</a>
+				<?php
+			}
 		}
 
 		/**
 		 * Display admin settings page save button(s)
 		 *
-		 * @param string $settings_tab Settings tab.
+		 * @param string $tab Settings tab.
 		 */
-		public static function save_btn( $settings_tab ) {
-			if ( in_array( $settings_tab, array( 'all-tables', 'export', 'import' ), true ) ) {
+		public static function save_btn( $tab ) {
+			if ( in_array( $tab, array( 'all-tables', 'export', 'import' ), true ) ) {
 				return;
 			}
 
 			$table_id = isset( $_GET['mpctable'] ) && isset( $_GET['nonce'] ) && wp_verify_nonce( sanitize_key( wp_unslash( $_GET['nonce'] ) ), 'mpc_option_tab' ) ? sanitize_key( wp_unslash( $_GET['mpctable'] ) ) : '';
 
-			$btn_text = ! empty( $table_id ) ? esc_html__( 'Update Table', 'multiple-products-to-cart-for-woocommerce' ) : ( 'new-table' === $settings_tab ? esc_html__( 'Create Table', 'multiple-products-to-cart-for-woocommerce' ) : esc_html__( 'Save Changes', 'multiple-products-to-cart-for-woocommerce' ) );
+			$btn_text = ! empty( $table_id ) ? esc_html__( 'Update Table', 'multiple-products-to-cart-for-woocommerce' ) : ( 'new-table' === $tab ? esc_html__( 'Create Table', 'multiple-products-to-cart-for-woocommerce' ) : esc_html__( 'Save Changes', 'multiple-products-to-cart-for-woocommerce' ) );
 			?>
-			<div class="mpcdp_settings_submit">
-				<div class="submit">
-					<button class="mpcdp_submit_button">
-						<div class="save-text"><?php echo esc_html( $btn_text ); ?>
-						</div>
-						<div class="save-text save-text-mobile"><?php echo esc_html( explode( ' ', $btn_text )[0] ); ?></div>
-					</button>
-				</div>
-			</div>
+			<button class="mpc-submit mpc-save-settings">
+				<svg xmlns="http://w3.org" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Save settings">
+					<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" />
+					<polyline points="17 21 17 13 7 13 7 21" />
+					<polyline points="7 3 7 8 15 8" />
+				</svg>
+				<span class="label"><?php echo esc_html( $btn_text ); ?></span>
+			</button>
 			<?php
 		}
 
@@ -87,13 +113,9 @@ if ( ! class_exists( 'MPC_Admin_Template' ) ) {
 				return;
 			}
 			?>
-			<div class="mpc-notice mpcdp_settings_toggle mpcdp_container">
-				<div class="mpcdp_settings_option_field_theme_customizer first_customizer_field">
-					<span class="theme_customizer_icon dashicons dashicons-saved"></span>
-					<div class="mpcdp_settings_option_description">
-						<div class="mpcdp_option_label"><?php echo esc_html( $notice['msg'] ); ?></div>
-					</div>
-				</div>
+			<div class="mpc-notice">
+				<span class="dashicons dashicons-saved"></span>
+				<span class="mpc-notice-text"><?php echo esc_html( $notice['msg'] ); ?></span>
 			</div>
 			<?php
 		}
@@ -202,42 +224,30 @@ if ( ! class_exists( 'MPC_Admin_Template' ) ) {
 		 * @param string $pro_state Pro state.
 		 */
 		public static function column_sorting( $pro_state ) {
-			$value = get_option( 'wmc_sorted_columns' );
+			$saved = get_option( 'wmc_sorted_columns' );
 
-			$column_labels  = MPC_Core_Data::get_columns();
-			$active_columns = ! empty( $value ) && ! is_array( $value ) ? explode( ',', str_replace( array( ' ', 'wmc_ct_' ), '', $value ) ) : array( 'image', 'product', 'price', 'variation', 'quantity', 'buy' );
-
-			// remove pro columns on free version.
-			$active_columns = empty( $pro_state ) ? array_diff( $active_columns, array( 'category', 'stock', 'tag', 'sku', 'rating' ) ) : $active_columns;
+			$columns = empty( $saved ) ? array( 'image', 'product', 'price', 'variation', 'quantity', 'buy' ) : $saved;
+			$columns = ! is_array( $columns ) ? explode( ',', str_replace( ' ', ',', $columns ) ) : $columns;
+			$columns = str_replace( 'wmc_ct_', '', $columns );
+			$columns = empty( $pro_state ) ? array_diff( $columns, array( 'category', 'stock', 'tag', 'sku', 'rating' ) ) : $columns;
 			?>
 			<div class="mpcdp_settings_section">
 				<div class="mpcdp_settings_section_title"><?php echo esc_html__( 'Column Sorting', 'multiple-products-to-cart-for-woocommerce' ); ?></div>
 				<div class="mpc-banner mpcdp_settings_toggle mpcdp_container" data-toggle-id="footer_theme_customizer">
 					<div class="mpcdp_settings_option visible" data-field-id="footer_theme_customizer">
-						<div class="mpcdp_settings_option_field_theme_customizer first_customizer_field">
-							<?php self::column_sorting_desc( $pro_state ); ?>
-						</div>
+						<?php self::column_sorting_desc( $pro_state ); ?>
 					</div>
 				</div>
 				<div class="mpcdp_settings_toggle mpcdp_container" id="column-sorting">
 					<div class="mpcdp_settings_option visible">
-						<div class="mpcdp_row">
-							<div class="mpcdp_settings_option_description col-md-6">
-								<div class="mpcdp_option_label"><?php echo esc_html__( 'Active Columns', 'multiple-products-to-cart-for-woocommerce' ); ?></div>
-								<?php self::display_sorted_columns( $active_columns, $column_labels, $pro_state ); ?>
-							</div>
-							<div class="mpcdp_settings_option_description col-md-6">
-								<div class="mpcdp_option_label"><?php echo esc_html__( 'Inactive Columns', 'multiple-products-to-cart-for-woocommerce' ); ?></div>
-								<?php self::display_sorted_columns( array_diff( array_keys( $column_labels ), $active_columns ), $column_labels, $pro_state ); ?>
-							</div>
-						</div>
+						<?php MPC_Modules_Column_Sort::render( -1, array( 'columns' => $columns ), $pro_state ); ?>
 					</div>
 				</div>
 				<input
 					class="mpc-sorted-cols"
 					type="hidden"
 					name="wmc_sorted_columns"
-					value="<?php echo esc_html( $value ); ?>">
+					value="<?php echo esc_html( implode( ',', $columns ) ); ?>">
 			</div>
 			<?php
 			wp_nonce_field( 'mpc_col_sort_save', 'mpc_col_sort' );
@@ -250,7 +260,6 @@ if ( ! class_exists( 'MPC_Admin_Template' ) ) {
 		 */
 		private static function column_sorting_desc( $pro_state ) {
 			?>
-			<span class="theme_customizer_icon dashicons dashicons-list-view"></span>
 			<div class="mpcdp_settings_option_description">
 				<?php self::pro_ribbon( $pro_state ); ?>
 				<div class="mpcdp_option_label"><?php echo esc_html__( 'Manage Product Table Columns', 'multiple-products-to-cart-for-woocommerce' ); ?></div>
@@ -284,49 +293,6 @@ if ( ! class_exists( 'MPC_Admin_Template' ) ) {
 			<div class="mpcdp_settings_option_ribbon mpcdp_settings_option_ribbon_new">
 				<?php echo esc_html__( 'PRO', 'multiple-products-to-cart-for-woocommerce' ); ?>
 			</div>
-			<?php
-		}
-
-		/**
-		 * Display sorted table columns
-		 *
-		 * @param array  $columns       All table columns.
-		 * @param array  $column_labels Column labels.
-		 * @param string $pro_state     Pro state.
-		 */
-		private static function display_sorted_columns( $columns, $column_labels, $pro_state ) {
-			?>
-			<div class="mpc-sortable mpca-sorted-options">
-				<ul id="<?php echo ! empty( $pro_state ) ? 'active' : 'inactive'; ?>-mpc-columns" class="connectedSortable ui-sortable">
-					<?php
-					foreach ( $columns as $column ) {
-						self::display_column_widget( $column, $column_labels, $pro_state );
-					}
-					?>
-				</ul>
-			</div>
-			<?php
-		}
-
-		/**
-		 * Display sorted table column item
-		 *
-		 * @param string $column        Column slug.
-		 * @param array  $column_labels Column labels.
-		 * @param string $pro_state     Pro state.
-		 */
-		private static function display_column_widget( $column, $column_labels, $pro_state ) {
-			$label  = get_option( 'wmc_ct_' . esc_attr( $column ), $column_labels[ $column ] );
-			$no_pro = empty( $pro_state ) && in_array( $column, array( 'category', 'stock', 'tag', 'sku', 'rating' ), true );
-			?>
-			<li
-				class="ui-sortable-handle <?php echo 'variation' === $column || $no_pro ? 'mpc-stone-col' : 'ui-state-default'; ?>"
-				data-meta_key="wmc_ct_<?php echo esc_attr( $column ); ?>">
-				<?php if ( $no_pro ) : ?>
-					<span><?php echo esc_html__( 'PRO', 'multiple-products-to-cart-for-woocommerce' ); ?></span>
-				<?php endif; ?>
-				<?php echo esc_html( $label ); ?>
-			</li>
 			<?php
 		}
 

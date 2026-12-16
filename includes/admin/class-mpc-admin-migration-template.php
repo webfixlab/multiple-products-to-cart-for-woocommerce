@@ -48,9 +48,7 @@ if ( ! class_exists( 'MPC_Admin_Migration_Template' ) ) {
 				<?php self::page_title(); ?>
 				<div class="mpcdp_settings_toggle mpcdp_container">
 					<div class="mpcdp_settings_option visible">
-						<div class="mpcdp_settings_option_field_theme_customizer">
-							<?php self::page_desc(); ?>
-						</div>
+						<?php self::page_desc(); ?>
 					</div>
 				</div>
 				<div class="mpcdp_settings_toggle mpcdp_container">
@@ -81,7 +79,6 @@ if ( ! class_exists( 'MPC_Admin_Migration_Template' ) ) {
 		 */
 		private static function page_desc() {
 			?>
-			<span class="theme_customizer_icon dashicons dashicons-<?php echo 'export' === self::$settings_tab ? 'download' : 'upload'; ?>"></span>
 			<div class="mpcdp_settings_option_description">
 				<?php self::pro_ribbon(); ?>
 				<div class="mpcdp_option_label">
@@ -181,17 +178,13 @@ if ( ! class_exists( 'MPC_Admin_Migration_Template' ) ) {
 				</div>
 			</div>
 			<div class="mpcdp_settings_option_field mpcdp_settings_option_field_text col-md-6">
-				<div class="mpcdp_settings_submit mpc-file">
-					<div class="submit">
-						<button
-							id="mpc-<?php echo esc_attr( self::$settings_tab ); ?>"
-							class="mpcdp_submit_button <?php echo empty( self::$pro_state ) ? 'mpcex-disabled' : ''; ?>"
-							title="<?php echo 'export' === self::$settings_tab ? esc_html__( 'Export', 'multiple-products-to-cart-for-woocommerce' ) : esc_html__( 'Import', 'multiple-products-to-cart-for-woocommerce' ); ?>">
-							<div class="save-text"><?php echo 'export' === self::$settings_tab ? esc_html__( 'Export settings', 'multiple-products-to-cart-for-woocommerce' ) : esc_html__( 'Import settings', 'multiple-products-to-cart-for-woocommerce' ); ?></div>
-							<div class="save-text save-text-mobile"><?php echo 'export' === self::$settings_tab ? esc_html__( 'Export', 'multiple-products-to-cart-for-woocommerce' ) : esc_html__( 'Import', 'multiple-products-to-cart-for-woocommerce' ); ?></div>
-						</button>
-					</div>
-				</div>
+				<button
+					id="mpc-<?php echo esc_attr( self::$settings_tab ); ?>"
+					class="mpc-submit mpc-file-btn <?php echo empty( self::$pro_state ) ? 'mpcex-disabled' : ''; ?>"
+					title="<?php echo 'export' === self::$settings_tab ? esc_html__( 'Export', 'multiple-products-to-cart-for-woocommerce' ) : esc_html__( 'Import', 'multiple-products-to-cart-for-woocommerce' ); ?>">
+					<span class="dashicons dashicons-<?php echo 'export' === self::$settings_tab ? 'download' : 'upload'; ?>"></span>
+					<span class="label"><?php echo 'export' === self::$settings_tab ? esc_html__( 'Export settings', 'multiple-products-to-cart-for-woocommerce' ) : esc_html__( 'Import settings', 'multiple-products-to-cart-for-woocommerce' ); ?></span>
+				</button>
 			</div>
 			<?php
 		}

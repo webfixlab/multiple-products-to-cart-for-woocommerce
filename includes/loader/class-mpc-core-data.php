@@ -48,7 +48,7 @@ if ( ! class_exists( 'MPC_Core_Data' ) ) {
 			return array(
 				'all-tables'       => array(
 					'tab'  => __( 'All Tables', 'multiple-products-to-cart-for-woocommerce' ),
-					'icon' => 'dashicons-saved',
+					'icon' => 'dashicons-editor-table',
 				),
 				'new-table'        => array(
 					'tab'  => __( 'New Table', 'multiple-products-to-cart-for-woocommerce' ),
@@ -684,9 +684,9 @@ if ( ! class_exists( 'MPC_Core_Data' ) ) {
 							'default'     => '',
 							'label'       => __( 'Product Image Size (px)', 'multiple-products-to-cart-for-woocommerce' ),
 							'desc'        => '',
-							'placeholder' => '120',
+							'placeholder' => '300',
 							'min'         => 50,
-							'max'         => 152,
+							'max'         => 300,
 						),
 					),
 				),
@@ -824,7 +824,7 @@ if ( ! class_exists( 'MPC_Core_Data' ) ) {
 							'key'          => 'skip_products',
 							'type'         => 'selectbox',
 							'label'        => __( 'Skip Products', 'multiple-products-to-cart-for-woocommerce' ),
-							'desc'         => __( 'Choose which products should be skipped by default when the product table initially loads.', 'multiple-products-to-cart-for-woocommerce' ),
+							'desc'         => __( 'Manually remove specific products from the table. Note: it does not work on manually added product IDs from "Add product" option above.', 'multiple-products-to-cart-for-woocommerce' ),
 							'content_type' => 'product',
 							'multiple'     => true,
 						),

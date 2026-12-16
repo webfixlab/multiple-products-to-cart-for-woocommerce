@@ -105,6 +105,9 @@ if ( ! class_exists( 'MPC_Admin_Loader' ) ) {
 					margin-top:.5em;
 					margin-bottom:0;
 				}
+				#adminmenu #toplevel_page_mpc-shortcodes img {
+					padding: 7px 0 0;
+				}
 			</style>
 			<script>
 				jQuery( document ).ready(function(){
@@ -144,7 +147,7 @@ if ( ! class_exists( 'MPC_Admin_Loader' ) ) {
 				'manage_options',
 				'mpc-shortcodes',
 				array( __CLASS__, 'all_tables_page' ),
-				MPC_URL . 'assets/images/admin-icon.svg',
+				MPC_URL . 'assets/images/mpc-wp-nav.svg',
 				56
 			);
 
