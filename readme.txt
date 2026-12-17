@@ -109,7 +109,7 @@ Yes, just send your [request here](https://webfixlab.com/contact/).
 
 == Changelog ==
 
-= 9.1.2 2026-12-17 =
+= 9.1.3 2026-12-17 =
 
 **Multiple Products to Cart for WooCommerce**
 
@@ -119,7 +119,7 @@ Yes, just send your [request here](https://webfixlab.com/contact/).
 * Update - Column sorting new code module added.
 * Update - Empty variation image fallback to parent image added.
 
-= 5.1.2 2026-12-17 =
+= 5.1.3 2026-12-17 =
 
 **Multiple Products to Cart for WooCommerce PRO**
 
